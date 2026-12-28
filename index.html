@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The eighth house</title>
+<title>Rusuban</title>
 <meta name="claude:search" content="An illustrated interactive story and invention pitch about Rusuban, a system that lets empty Japanese village houses act lived-in to keep bears away. Visitors wake houses in a night scene, watch a short animated film, step through how it works, and test a small simulation of bear habituation. Woodblock-print look in deep blue and persimmon orange. Also: concept pitch, animated short, explainer.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
@@ -21,7 +21,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
 canvas{display:block;width:100%;height:auto}
 /* hero */
 #top{position:relative;color:#fff;background:var(--night)}
-#top header{position:absolute;z-index:1;left:max(5vw,16px);top:clamp(20px,4vw,60px);max-width:min(620px,48vw);display:grid;gap:16px;pointer-events:none}
+#top header{position:absolute;z-index:1;left:max(5vw,16px);top:clamp(20px,4vw,60px);max-width:min(800px,60vw);display:grid;gap:16px;pointer-events:none}
 #top header p{max-width:44ch;font-size:18px}
 #hero{cursor:pointer;touch-action:manipulation}
 .play{background:#06191f;padding:18px max(5vw,16px) 22px;display:grid;gap:12px}
@@ -30,6 +30,8 @@ canvas{display:block;width:100%;height:auto}
 #fams button{background:#1d4a5a;color:#fff;padding:6px 8px;font-size:15px;line-height:1.25}
 #fams small{display:block;font-weight:400;font-size:13px;color:#c7dde0}
 #fams button.on{background:var(--lamp);color:#1b2c33}#fams button.on small{color:#1b2c33}
+.name b{font:800 24px/1.2 "Shippori Mincho B1",serif;margin-right:10px;color:var(--lamp)}
+#close{background:var(--kaki);color:#fff}#close .in{gap:18px;justify-items:center;text-align:center}#close p{font:600 clamp(21px,2.5vw,32px)/1.4 "Shippori Mincho B1",serif;max-width:30ch}#close h2{max-width:24ch;margin-top:22px}#close h2 span{display:block;font-size:.55em;margin-bottom:10px}
 /* film */
 #film{background:#000;aspect-ratio:16/9}
 .bar{display:flex;gap:12px;align-items:center;background:#06191f;padding:10px 12px}.bar input{flex:1;accent-color:var(--lamp);height:44px}
@@ -72,19 +74,20 @@ canvas{display:block;width:100%;height:auto}
 #src ol{columns:2;column-gap:50px;padding-left:22px;margin:0;font-size:15px;line-height:1.5}#src li{break-inside:avoid;margin-bottom:10px;padding-left:4px;overflow-wrap:anywhere}#src a{color:inherit}
 li:target{background:#fff3;outline:2px solid var(--lamp)}
 #end{position:relative;color:#3a1c12}#end div{position:absolute;left:max(5vw,16px);top:7%;max-width:46vw}
-@media(max-width:900px){
+@media(max-width:900px){#years div:nth-child(16) span{display:none}
  #top header{position:static;max-width:none;padding:28px 16px 4px}
  #fams{grid-template-columns:repeat(4,minmax(0,1fr))}
  .two,.sim{grid-template-columns:minmax(0,1fr)}.tried,.pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chain{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  #steps{grid-template-columns:repeat(2,minmax(0,1fr))}#src ol{columns:1}}
-@media(max-width:560px){#years div:nth-child(16) span{display:none}.tried,.pilot,.chain,.lim,.pair{grid-template-columns:minmax(0,1fr)}.lim h3{padding-bottom:0}.lim p{border:0;padding-top:0}
+@media(max-width:560px){.tried,.pilot,.chain,.lim,.pair{grid-template-columns:minmax(0,1fr)}.lim h3{padding-bottom:0}.lim p{border:0;padding-top:0}
  #how svg{width:780px}#end div{max-width:88vw;top:4%}#end h2{font-size:25px}#fams button{padding:6px 4px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#how .g{transition:none}}
 </style></head><body>
 
 <section id="top">
  <header>
+  <p class="name"><b>Rusuban 留守番</b> A house that minds itself</p>
   <h1>Seven houses went dark. A bear came down.</h1>
   <p>Kiyo, 84, is the last light in a mountain village. She can’t bring her neighbours back. But their houses can still answer the dark.</p>
  </header>
@@ -129,18 +132,18 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 </div></section>
 
 <section class="band dark"><div class="in">
- <h2>The clue: bears run from us, not from our machines</h2>
+ <h2>The clue: bears fear us more than our machines</h2>
  <div class="two">
-  <div class="ratio" aria-label="Likelihood of fleeing compared with gull calls">
-   <p>How likely bears, eagles and ravens were to flee a salmon meal near Juneau, Alaska, compared with hearing a gull<sup><a href="#s17">17</a></sup></p>
-   <div><b>Gull calls: baseline</b><i style="width:10%"></i></div>
-   <div><b>Vehicles: 2 times</b><i style="width:20%"></i></div>
-   <div class="v"><b>People talking: almost 10 times</b><i style="width:100%"></i></div>
+  <div class="ratio">
+   <p>Average chance that a bear, eagle or raven fled the salmon stream when it heard each sound, near Juneau, Alaska<sup><a href="#s17">17</a></sup></p>
+   <div><b>Gull calls: 16%</b><i style="width:16%"></i></div>
+   <div><b>Off-road vehicles: 28%</b><i style="width:28%"></i></div>
+   <div class="v"><b>People’s voices: 63%</b><i style="width:63%"></i></div>
   </div>
   <div class="facts">
    <p>In Japan, an award-winning 2025 study at Iwate University played sounds from speakers on camera traps. Bears, boar and deer all fled the human voice more often than the bear bell.<sup><a href="#s18">18</a></sup></p>
    <p>In California’s Santa Cruz Mountains, recorded talking alone made pumas cut their activity and keep their distance.<sup><a href="#s19">19</a></sup></p>
-   <p>The catch is that animals get used to anything that repeats and never bites. Reviews find that random timing, new places and changing signals slow that down.<sup><a href="#s20">20</a></sup></p>
+   <p>The catch is that fear fades. In Alaska, animals fled less often as the weeks went by.<sup><a href="#s17">17</a></sup> Other research finds that random timing, new places and changing signals slow that down.<sup><a href="#s20">20</a></sup></p>
    <p><b>So we need a human sound that never loops. The best source of it is human life.</b></p>
   </div>
  </div>
@@ -170,7 +173,7 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 </div></section>
 
 <section class="band dawn"><div class="in">
- <div class="two"><h2>Take it apart and see what breaks</h2><p>A toy model of 12 bears over 60 autumn nights. A bear that comes down may flee, and each empty threat makes it a little braver. Fruit brings it back. The rules are ours and the numbers are illustrative. What it shows is the shape of the argument, not a forecast.</p></div>
+ <div class="two"><h2>Take it apart and see what breaks</h2><p>A toy model of 12 bears over 60 autumn nights. A bear that comes down may flee, and each empty threat makes it a little braver. Fruit brings it back. <b>We made up the rules and the numbers. Nothing here has been measured in a real village.</b> It shows which parts of the idea the rest depends on, so we know what to test first.</p></div>
  <div class="sim">
   <div class="sw">
    <label><input type="checkbox" id="vary" checked><b>Follow real lives</b><small>Off: every house plays the same recording.</small></label>
@@ -182,10 +185,10 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 </div></section>
 
 <section class="band white"><div class="in">
- <div class="two"><h2>Why this could work where the wolf falls short</h2><p>The Monster Wolf already uses recorded voices, so the voice alone isn’t our invention. What’s new is where the signal comes from. A wolf has a playlist. Rusuban follows what real families are doing tonight, moves from house to house with the bear, and is sometimes backed by a real person. It turns the surplus Japan has most of, empty houses, into the thing it’s running out of, neighbours. We searched in English and Japanese and found no project that links former residents’ daily lives to empty homes to deter wildlife.</p></div>
+ <div class="two"><h2>Why this could work where the wolf falls short</h2><p>So why not buy more Monster Wolves? A wolf is one machine with a playlist. Rusuban is a whole village acting together: lights, footsteps, shutters and kitchen sounds that follow what real families are doing tonight and pass from house to house as the bear moves. Our hypothesis is that bears will be slower to get used to that. It still needs testing. Recorded voices aren’t our invention, since the wolf has them too. The coordination and the real lives behind it are. It turns the surplus Japan has most of, empty houses, into the thing it’s running out of, neighbours. We searched in English and Japanese and found no project that links former residents’ daily lives to empty homes to deter wildlife.</p></div>
  <div class="lim">
   <h3>Bears could still get used to it</h3><p>This is the biggest risk. An Iwate University expert says some town bears already ignore human noise.<sup><a href="#s21">21</a></sup> So houses stay silent until a bear is near, scenes don’t repeat, and people sometimes really come. Bears that already know towns still need trained teams.</p>
-  <h3>Bears could just come later at night</h3><p>In Alaska, animals exposed to human sounds fed more at night.<sup><a href="#s17">17</a></sup> The forest-edge sensors work in the dark, and families in other time zones cover the small hours.</p>
+  <h3>Bears could just come later at night</h3><p>In Alaska, 41% of animal detections were at night where human sounds played, against 22% where they didn’t.<sup><a href="#s17">17</a></sup> The forest-edge sensors work in the dark, and families in other time zones cover the small hours.</p>
   <h3>A cornered bear is dangerous</h3><p>Houses wake only on the village side, and the way uphill always stays dark and quiet. If a bear is already among the houses, the system stays silent and calls people.</p>
   <h3>Owners can be hard to find</h3><p>Start with families who still pay tax on, visit or tend graves near the old house. A hamlet doesn’t need every house, only a line of them between forest and people.</p>
   <h3>It doesn’t bring anyone back to live</h3><p>True. It buys time and gives families a reason to stay in touch. Picking day is the one weekend a year we ask them to come.</p>
@@ -200,6 +203,12 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 
 <section id="end"><canvas id="dawnc" width="1600" height="900" role="img" aria-label="Sunrise over the village. All eight houses are lit and people are picking persimmons."></canvas>
  <div><h2>Fall down seven times. Stand up eight.</h2></div></section>
+
+<section class="band" id="close"><div class="in">
+ <p>Japan has nine million empty homes. What if those homes still had a job to do?</p>
+ <p>They could watch over the villages that raised us, protect the people who stayed behind, and remind the mountains that someone is still home.</p>
+ <h2><span>Rusuban 留守番</span>Even an empty house can protect a life.</h2>
+</div></section>
 
 <section class="band dark" id="src"><div class="in">
  <h2>Sources</h2>

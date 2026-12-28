@@ -23,9 +23,9 @@
 
 ## The clue
 
-- In Alaska, bears, eagles and ravens were about **2 times** as likely to flee vehicle noise as gull calls, and **almost 10 times** as likely to flee human voices. [8]
+- In Alaska, bears, eagles and ravens fled gull calls **16%** of the time on average, vehicles **28%** and human voices **63%**. The paper's "almost 10 times more likely" is an odds ratio, so quote the percentages. [8]
 - A 2025 Iwate University study found bears, boar and deer all fled human voices more than bear bells. [9]
-- But animals get used to anything that repeats and never has consequences.
+- But fear fades. In the same Alaska study, animals fled less often as the weeks went by. [8]
 
 So the signal must be human and must never loop. The best source of that is human life.
 
@@ -34,7 +34,7 @@ So the signal must be human and must never loop. The best source of that is huma
 1. **A family lives its evening.** Hana gets home in Tokyo and turns on the light. A small hub notices simple things: a light, a kettle, a door.
 2. **The moment travels.** One event leaves her flat: "light on, 21:14".
 3. **The forest edge listens.** Heat cameras and ground sensors spot a bear and guess its path. Until then every house stays quiet, because fear is a limited supply.
-4. **The right house wakes.** A small AI picks a house between the bear and the people. The lamp glows, a voice comes from the kitchen, a shutter rattles, woodsmoke drifts. As the bear moves, the next house picks it up. The way uphill stays dark and open.
+4. **The right house wakes.** A small AI picks a house between the bear and the people. The lamp glows, a voice comes from the kitchen, footsteps cross the floor, a shutter rattles, woodsmoke drifts. As the bear moves, the next house picks it up. The way uphill stays dark and open.
 5. **Sometimes it's true.** Some nights a warden and dog really are there. In October, families come home to pick the fruit. The threat stays honest and the reward is gone.
 
 **For Kiyo, 84, the last resident:** a glass wind chime rings when a neighbour's house wakes. Somebody is home, and a bear is about, so stay in.
@@ -46,18 +46,29 @@ Rusuban never streams sound or video. It sends single, agreed events. Sounds are
 
 ## What's new
 
+**Why not just buy more Monster Wolves?** A wolf is one machine with a playlist. Rusuban is a whole village acting together. Our hypothesis is that bears will be slower to get used to changing patterns of real life. It still needs testing.
+
 Voices alone aren't new, because the Monster Wolf has them. What's new is that the signal **follows what real families are doing tonight**, **moves from house to house with the bear**, and is **sometimes backed by a real person**. It turns the surplus Japan has most of, empty houses, into what it's running out of, neighbours. We searched in English and Japanese and found no project that does this. That is not proof that none exists.
 
 ## What could go wrong
 
 - **Bears may still get used to it.** This is the biggest risk. Bears that already know towns still need trained teams.
-- **They may come later at night.** That happened in Alaska.
+- **They may come later at night.** In Alaska, 41% of detections were at night where human sounds played, against 22% where they didn't. [8]
 - **A cornered bear is dangerous.** If one is already among the houses, the system stays silent and calls people.
 - **It doesn't bring anyone back to live.** It buys time.
 
 ## How we'd test it
 
 Six similar hamlets. One season of listening only. The next season, two get Rusuban, two get the same boxes playing a loop, two get only fruit picking. If bears flee Rusuban no more than the loop by week eight, the central idea is wrong.
+
+The simulation on the page uses rules and numbers we made up. It is not evidence that Rusuban works.
+
+## Closing lines
+
+> Japan has nine million empty homes. What if those homes still had a job to do?
+> They could watch over the villages that raised us, protect the people who stayed behind, and remind the mountains that someone is still home.
+>
+> **Rusuban. Even an empty house can protect a life.**
 
 ## Sources
 
@@ -68,7 +79,7 @@ Six similar hamlets. One season of listening only. The next season, two get Rusu
 5. The Star: https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/13/50000-bear-sightings-in-past-year
 6. NPR/AP: https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks
 7. CBS News/AFP: https://www.cbsnews.com/amp/news/monster-wolf-robots-scare-bears-japan/
-8. ScienceAlert, on papers in Current Biology: https://www.sciencealert.com/theres-one-predator-that-terrifies-bears-and-mountain-lions-alike
+8. Manlick and others, Current Biology, June 2026: https://research.fs.usda.gov/download/treesearch/80689.pdf
 9. Iwate University: https://www.iwate-u.ac.jp/info/news/2025/09/006937.html
 
 All nine were opened and checked. The interactive page lists 22 sources and marks which were read in full.

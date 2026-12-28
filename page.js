@@ -57,7 +57,7 @@ $('#flat').innerHTML=[0,1,2,3].map(r=>[0,1].map(k=>`<rect x="${56+k*106}" y="${1
 const ST=[['A family lives its evening','Hana gets home in Tokyo and turns on the light. A small hub she agreed to notices simple things: a light, a kettle, a door. It has no camera and no open microphone.'],
 ['The moment travels','What leaves her flat is one event: “light on, 21:14”. Never a stream. The old house answers it with a short sound the family recorded for it, such as Hana saying “Tadaima”. Each clip plays once and is deleted. Houses wake only when a bear is near, so a few new clips a week are enough.'],
 ['The forest edge listens','Heat cameras and ground sensors between the trees and the first field pick out a bear and guess its path. Until then every house stays quiet. Fear is a limited supply, so the system spends it only when it matters.'],
-['The right house wakes','The conductor, a small AI in the village, picks something a family is doing right now, and the house that stands between the bear and Kiyo. The lamp glows, the voice comes from the kitchen, the shutter rattles, woodsmoke drifts. As the bear moves, the next house picks it up. The way uphill stays dark and open.'],
+['The right house wakes','The conductor, a small AI in the village, picks something a family is doing right now, and the house that stands between the bear and Kiyo. The lamp glows, a voice comes from the kitchen, footsteps cross the floor, a shutter rattles, woodsmoke drifts. As the bear moves, the next house picks it up. The way uphill stays dark and open.'],
 ['And sometimes it’s true','A voice that never means anything stops working. So on some nights a warden and dog really are there. In October, families are called home to pick the fruit. The threat stays honest, and the reward is gone.']];
 const G=[...document.querySelectorAll('#how .g')];let cur=0,auto=!calm;
 $('#steps').innerHTML=ST.map((s,i)=>`<button id="st${i}">${s[0]}</button>`).join('');
@@ -81,9 +81,9 @@ function chart(){const o={cue:1,vary:$('#vary').checked,real:$('#real').checked,
  const line=a=>smooth(a).map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
  let ys=rows.map(r=>Y(smooth(r[1])[59])+5),ord=[0,1,2].sort((a,b)=>ys[a]-ys[b]);for(let k=1;k<3;k++)ys[ord[k]]=Math.max(ys[ord[k]],ys[ord[k-1]]+20);
  svg.setAttribute('viewBox',`0 0 ${W} ${HH}`);
- svg.innerHTML=[0,2,4,6].map(v=>`<path d="M34 ${Y(v)}H${W-R}" stroke="#10303c" opacity=".2"/><text class="ax" x="4" y="${Y(v)+5}">${v}</text>`).join('')+[1,20,40,60].map(d=>`<text class="ax" x="${X(d-1)}" y="368" text-anchor="middle">${d==1?'Night 1':d}</text>`).join('')+rows.map((r,i)=>`<path d="${line(r[1])}" fill="none" stroke="${r[2]}" stroke-width="${r[3]}" stroke-linejoin="round"/><text x="${W-R+8}" y="${ys[i]}" style="fill:${i==2?'#a02f0e':r[2]}">${r[0]}</text>`).join('')+`<text class="ax" x="34" y="14">Bears reaching the houses each night</text>`;
- const cut=Math.round((1-sum(me)/sum(none))*100),wc=Math.round((1-sum(wolf)/sum(none))*100),off=['vary','real','pick'].filter(k=>!o[k]).length;
- $('#res').innerHTML=`In this model Rusuban stops <b>${cut}%</b> of the visits a dark village gets. One repeated sound stops ${wc}%. ${off==0?'Now switch parts off.':off==3?'With everything off, it’s just another loudspeaker.':'Take away a part and the bears learn faster or come more often.'}`}
+ svg.innerHTML=[0,2,4,6].map(v=>`<path d="M34 ${Y(v)}H${W-R}" stroke="#10303c" opacity=".2"/><text class="ax" x="4" y="${Y(v)+5}">${v}</text>`).join('')+[1,20,40,60].map(d=>`<text class="ax" x="${X(d-1)}" y="368" text-anchor="middle">${d==1?'Night 1':d}</text>`).join('')+rows.map((r,i)=>`<path d="${line(r[1])}" fill="none" stroke="${r[2]}" stroke-width="${r[3]}" stroke-linejoin="round"/><text x="${W-R+8}" y="${ys[i]}" style="fill:${i==2?'#a02f0e':r[2]}">${r[0]}</text>`).join('')+`<text class="ax" x="34" y="14">Invented data: bears reaching the houses each night</text>`;
+ const n=a=>Math.round(sum(a)),off=['vary','real','pick'].filter(k=>!o[k]).length;
+ $('#res').innerHTML=`In our imaginary village, bears reach the houses <b>${n(me)} times</b> in 60 nights with ${off==3?'nothing but a loudspeaker':off?'this version of Rusuban':'all of Rusuban'}, ${n(wolf)} with one repeated sound and ${n(none)} in the dark. ${off?'Take a part away and the idea weakens.':'Now switch parts off.'}`}
 for(const k of['vary','real','pick'])$('#'+k).onchange=chart;const ro=new ResizeObserver(chart);ro.observe($('#chart').parentElement);chart();
 
 // sources --------------------------------------------------------------
@@ -103,7 +103,7 @@ const SRC=[['Environment Ministry, bear injuries and deaths by year, provisional
 ['Toyama TV, sound-barrier trial in Nanto (in Japanese)','https://news.yahoo.co.jp/articles/597b13b28eb33a2096b89fb05b19f5e89baf2479'],
 ['Yamanashi Prefecture, wildlife damage results (in Japanese)','https://www.pref.yamanashi.jp/documents/89105/h30chojugai3.pdf'],
 ['“Aversive conditioning increases short-term wariness but does not change habitat use in black bears”','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10760891/'],
-['ScienceAlert, on the Juneau playback study led by Philip Manlick, US Forest Service','https://www.sciencealert.com/theres-one-predator-that-terrifies-bears-and-mountain-lions-alike'],
+['Manlick and others, “Fear of humans disrupts trophic interactions that underpin animal-mediated ecosystem functions”, Current Biology, June 2026','https://research.fs.usda.gov/download/treesearch/80689.pdf'],
 ['Iwate University, on Junpei Yamashita’s voice and bell study, 2025 (in Japanese)','https://www.iwate-u.ac.jp/info/news/2025/09/006937.html'],
 ['UC Santa Cruz, “landscape of fear” playback study, 2019','https://news.ucsc.edu/2019/07/landscape-of-fear/'],
 ['PLoS ONE, playback study on random timing and changed signals','https://doi.org/10.1371/journal.pone.0014549'],
