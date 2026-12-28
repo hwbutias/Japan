@@ -212,7 +212,7 @@ function film(c,t,k=1){c.save();c.setTransform(c.canvas.width/1600,0,0,c.canvas.
  if(t>91.4){c.globalAlpha=0}c.restore()}
 
 // soundtrack: scheduled on any AudioContext, live or offline -----------
-function score(ac,from=0){const t0=ac.currentTime+.05,out=ac.createGain();out.gain.value=.8;out.connect(ac.destination);
+function score(ac,from=0){const t0=ac.currentTime+.05,out=ac.createGain();out.gain.value=1.35;out.connect(ac.destination);
  const buf=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}
  const wind=ac.createBufferSource(),wg=ac.createGain(),wf=ac.createBiquadFilter();wind.buffer=buf;wind.loop=true;wf.type='lowpass';wf.frequency.value=480;wg.gain.value=.16;wind.connect(wf).connect(wg).connect(out);wind.start(t0);wind.stop(t0+FILM-from);wg.gain.setValueAtTime(.16,t0);wg.gain.linearRampToValueAtTime(0,t0+FILM-from);
  const tone=(t,f,o={})=>{if(t<from)return;const T=t0+t-from,os=ac.createOscillator(),g=ac.createGain();os.type=o.w||'triangle';os.frequency.setValueAtTime(f,T);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,T+o.d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(o.g||.16,T+(o.a||.006));g.gain.exponentialRampToValueAtTime(.0005,T+(o.d||2));os.connect(g).connect(out);os.start(T);os.stop(T+(o.d||2)+.05)};
@@ -220,12 +220,13 @@ function score(ac,from=0){const t0=ac.currentTime+.05,out=ac.createGain();out.ga
  const S=[220,233.1,293.7,329.6,349.2,440,466.2,587.3,659.3,698.5]; // in-scale, A
  [[.6,5],[1.6,6],[2.6,5],[3.6,3]].forEach(([t,n])=>pluck(t,S[n]));ORDER.forEach((_,i)=>{pluck(4.4+i*.95,S[6-i]);tone(4.4+i*.95,110,{g:.08,d:1.4,w:'sine'})});
  [[13.2,5],[14.4,4],[15.6,2],[17.4,0]].forEach(([t,n])=>pluck(t,S[n],.12));
- for(const t of[19.8,23,26.2,30,33.2])tone(t,62,{w:'sawtooth',to:44,g:.13,d:2.6,a:.6});for(let t=29.4;t<36;t+=.62)tone(t,70,{w:'sine',to:45,g:.3,d:.28});
+ for(const t of[19.8,23,26.2,30,33.2]){tone(t,62,{w:'sawtooth',to:44,g:.13,d:2.6,a:.6});tone(t,310,{w:'sawtooth',to:205,g:.05,d:2.4,a:.5});tone(t+.05,328,{w:'triangle',to:214,g:.07,d:2.4,a:.5})}
+ for(const[t,n]of[[20.6,1],[21.8,0],[24.2,4],[25.4,1],[27.4,0],[28.4,1],[31.2,4],[32.4,1],[34.4,0],[35.4,1]])pluck(t,S[n]*2,.1);for(let t=29.4;t<36;t+=.62){tone(t,70,{w:'sine',to:45,g:.3,d:.28});tone(t,420,{w:'triangle',to:230,g:.11,d:.14})}
  for(let t=12.6;t<72;t+=1.7)if(t<19||t>29&&t<36||t>46&&t<48||t>63)for(let i=0;i<4;i++)tone(t+i*.07,4300+i*40,{g:.012,d:.06,w:'sine'});
  tone(39,1800,{w:'square',g:.05,d:.04});[[39.1,5],[39.35,7],[40.3,8],[41.4,7],[43,5]].forEach(([t,n])=>pluck(t,S[n],.17));
  tone(47.2,1800,{w:'square',g:.05,d:.04});[[47.3,5],[47.55,7],[48.5,8],[50,9]].forEach(([t,n])=>pluck(t,S[n],.17));
  const maj=[293.7,329.6,370,440,493.9,587.3,659.3,740,880];[2,4,5,4,3,5,7,5,6,7,8,7,5,7,8].forEach((n,i)=>pluck(54.6+i*.55,maj[n],.15));
  [0,2,3,4,5,6,7].forEach((n,i)=>pluck(63.3+i*.42,maj[n],.17));[[67,8],[68,7],[69,5],[70,4],[71,3]].forEach(([t,n])=>pluck(t,maj[n],.13));
- for(const t of[47.6,64,72.2,72.7,73.5,75.1])[[2637,.05],[3951,.03],[5274,.012]].forEach(([f,g])=>tone(t,f,{w:'sine',g,d:2.2}));
- [[72.6,3],[73.4,5],[74.2,7],[76,5],[77.4,4]].forEach(([t,n])=>pluck(t,maj[n],.14));
+ for(const t of[47.6,64,72.2,72.7,73.5,75.1,77.7,78.9])[[2637,.05],[3951,.03],[5274,.012]].forEach(([f,g])=>tone(t,f,{w:'sine',g,d:2.2}));
+ [[72.6,3],[73.4,5],[74.2,7],[75.6,5],[76.5,7],[77.3,5],[78.1,4],[78.8,2],[79.5,3]].forEach(([t,n])=>pluck(t,maj[n],.14));
  [0,3,5,7,8,7,5,7,3,5,7,8,5,4,3,5].forEach((n,i)=>{pluck(80.4+i*.6,maj[n],.17);if(i%4==0)tone(80.4+i*.6,146.8,{g:.14,d:2.6,w:'sine'})});[0,3,5,8].forEach(n=>pluck(90,maj[n],.13))}

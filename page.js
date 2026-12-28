@@ -37,7 +37,7 @@ const fc=$('#film').getContext('2d'),seek=$('#seek'),pp=$('#pp');let ft=0,playin
 const kcap=()=>Math.max(1,Math.min(2,17/46*1600/$('#film').clientWidth));
 const showFilm=()=>{film(fc,ft,kcap());seek.value=ft;$('#tc').textContent=`${Math.floor(ft/60)}:${String(Math.floor(ft%60)).padStart(2,'0')}`};
 const mute=()=>{ac?.close();ac=null};
-function play(){if(ft>=FILM-.1)ft=0;playing=true;pp.textContent='Pause';startAt=performance.now()-ft*1000;try{ac=new AudioContext();score(ac,ft)}catch{ac=null}}
+function play(){if(ft>=FILM-.1)ft=0;playing=true;pp.textContent='Pause';startAt=performance.now()-ft*1000;try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||webkitAudioContext)();ac.resume();score(ac,ft)}catch{ac=null}}
 function pause(){playing=false;pp.textContent=ft>=FILM-.1?'Play again':'Play the film';mute()}
 pp.onclick=()=>playing?pause():play();
 $('#film').onclick=()=>pp.click();
