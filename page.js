@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:re
 const esc=s=>s.replace(/&/g,'&amp;');
 
 // numbers --------------------------------------------------------------
-const PAIRS=[['Bear sightings reported','fiscal 2023',24348,'fiscal 2025',50801,'',4],['Rural settlements where half or more are 65+','2019',29.2,'2024',40.2,'%',5]];
+const PAIRS=[['Bear sightings reported','fiscal 2023',24348,'fiscal 2025',50801,'',16],['Rural settlements where half or more are 65+','2019',29.2,'2024',40.2,'%',1]];
 $('#pairs').innerHTML=PAIRS.map(([n,a,x,b,y,u,s])=>`<div class="pair"><h3>${n}<sup><a href="#s${s}">${s}</a></sup></h3><div class="r"><span>${a.replace('fiscal ','FY ')}</span><div class="b"><i style="width:${x/y*62}%"></i>${x.toLocaleString('en')}${u}</div><span>${b.replace('fiscal ','FY ')}</span><div class="b now"><i style="width:62%"></i>${y.toLocaleString('en')}${u}</div></div></div>`).join('');
 
 const YR=[[55,3],[64,2],[150,4],[81,2],[77,1],[56,2],[122,2],[56,0],[105,4],[108,2],[53,0],[157,1],[158,2],[88,5],[75,2],[219,6],[85,3],[238,13],[80,6]];
@@ -99,29 +99,23 @@ function chart(){const o={cue:1,vary:$('#vary').checked,real:$('#real').checked,
 for(const k of['vary','real','pick'])$('#'+k).onchange=chart;const ro=new ResizeObserver(chart);ro.observe($('#chart').parentElement);chart();
 
 // sources --------------------------------------------------------------
-const SRC=[['Environment Ministry, bear injuries and deaths by year, provisional, 4 December 2026 (in Japanese)','https://www.env.go.jp/nature/choju/effort/effort12/injury-qe.pdf'],
-['The Star/Yomiuri, sightings and culls in fiscal 2025','https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/13/50000-bear-sightings-in-past-year'],
+const SRC=[['Land Ministry and Internal Affairs Ministry, survey of settlements in depopulated areas, 2025 (in Japanese)','https://www.mlit.go.jp/kokudoseisaku/content/001903319.pdf'],
+['Environment Ministry, bear injuries and deaths by year, provisional, 4 December 2026 (in Japanese)','https://www.env.go.jp/nature/choju/effort/effort12/injury-qe.pdf'],
 ['The Nation, bear casualties and the public-safety designation','https://www.nationthailand.com/news/world/40067088'],
-['Environment Ministry, bear sightings by prefecture, provisional (in Japanese)','https://www.env.go.jp/nature/choju/effort/effort12/syutubotu.pdf'],
-['Land Ministry and Internal Affairs Ministry, survey of settlements in depopulated areas, 2025 (in Japanese)','https://www.mlit.go.jp/kokudoseisaku/content/001903319.pdf'],
-['Statistics Bureau of Japan, 2023 Housing and Land Survey (in Japanese)','https://www.stat.go.jp/data/jyutaku/2023/pdf/g_kekka.pdf'],
-['“The range of large terrestrial mammals has expanded into human-dominated landscapes in Japan”','https://library.kab.ac.ug/Record/doaj-art-7cd2fdd766f64c7eaa7c80c70de3af51/Description'],
-['South China Morning Post, Shimane study of 651 bears','https://www.scmp.com/news/asia/east-asia/article/3342841/japan-bear-intrusions-driven-fruit-not-hunger-study-finds'],
-['Ambio, “Human dimensions of Asiatic black bear presence in Akita City, Japan”, 2026','https://link.springer.com/article/10.1007/s13280-026-02497-6'],
-['Asia News Network/Yomiuri, sightings, and hunter numbers from the ministry','https://asianews.network/?p=237069'],
 ['Nippon.com, “Understanding and Dealing with Japan’s Bear Crisis”','https://www.nippon.com/en/in-depth/d01186/'],
-['NPR, troops deployed to Akita, November 2025','https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks'],
 ['CBS News, demand for Monster Wolf robots','https://www.cbsnews.com/amp/news/monster-wolf-robots-scare-bears-japan/'],
-['Toyama TV, sound-barrier trial in Nanto (in Japanese)','https://news.yahoo.co.jp/articles/597b13b28eb33a2096b89fb05b19f5e89baf2479'],
+['Statistics Bureau of Japan, 2023 Housing and Land Survey (in Japanese)','https://www.stat.go.jp/data/jyutaku/2023/pdf/g_kekka.pdf'],
+['The Star/Yomiuri, sightings and culls in fiscal 2025','https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/13/50000-bear-sightings-in-past-year'],
+['NPR, troops deployed to Akita, November 2025','https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks'],
 ['Yamanashi Prefecture, wildlife damage results (in Japanese)','https://www.pref.yamanashi.jp/documents/89105/h30chojugai3.pdf'],
-['“Aversive conditioning increases short-term wariness but does not change habitat use in black bears”','https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10760891/'],
+['“Aversive conditioning increases short-term wariness but does not change habitat use in black bears”','https://pmc.ncbi.nlm.nih.gov/articles/PMC10760891/'],
 ['Manlick and others, “Fear of humans disrupts trophic interactions that underpin animal-mediated ecosystem functions”, Current Biology, June 2026','https://research.fs.usda.gov/download/treesearch/80689.pdf'],
 ['Iwate University, on Junpei Yamashita’s voice and bell study, 2025 (in Japanese)','https://www.iwate-u.ac.jp/info/news/2025/09/006937.html'],
-['UC Santa Cruz, “landscape of fear” playback study, 2019','https://news.ucsc.edu/2019/07/landscape-of-fear/'],
-['PLoS ONE, playback study on random timing and changed signals','https://doi.org/10.1371/journal.pone.0014549'],
-['NZCity/ABC, bears moving close to town, July 2026','https://home.nzcity.co.nz/news/article.aspx?id=449677&fm=psp%2Ctsf'],
-['ITmedia, on Zojirushi’s watch-over kettle service (in Japanese)','https://www.itmedia.co.jp/pcuser/spv/2304/20/news077.html']];
-$('#srcl').innerHTML=SRC.map(([n,u],i)=>`<li id="s${i+1}"><a href="${esc(u)}">${n}</a>${[1,2,3,4,5,6,12,13,17,18].includes(i+1)?' <b>(read)</b>':''}</li>`).join('');
+['Smith and others, “Fear of the human ‘super predator’ reduces feeding time in large carnivores”, 2017','https://pmc.ncbi.nlm.nih.gov/articles/PMC5489723/'],
+['“Sounds Scary? Lack of Habituation following the Presentation of Novel Sounds”, PLoS ONE','https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0014549'],
+['ITmedia, on Zojirushi’s watch-over kettle service (in Japanese)','https://www.itmedia.co.jp/pcuser/spv/2304/20/news077.html'],
+['Environment Ministry, bear sightings by prefecture, provisional (in Japanese)','https://www.env.go.jp/nature/choju/effort/effort12/syutubotu.pdf']];
+$('#srcl').innerHTML=SRC.map(([n,u],i)=>`<li id="s${i+1}"><a href="${esc(u)}">${n}</a></li>`).join('');
 
 // start ----------------------------------------------------------------
 const first=()=>{paint();if(!run||!nt)twice(calm?16.5:nt);dawn(3);if(!playing){film(fc,ft||1.2,kcap())}};

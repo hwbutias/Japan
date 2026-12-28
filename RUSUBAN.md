@@ -9,17 +9,17 @@
 - In **40.2%** of settlements in Japan's disadvantaged rural areas, at least half the residents are 65 or older. In 2019 it was 29.2%. [3]
 - Japan has **9 million** vacant homes, 13.8% of all housing. [4]
 
-**Why it happens.** Families leave, so worked land between forest and village grows wild. Fruit stays on the trees. Empty houses give cover. Nobody is there to fear. Bear numbers have grown too.
+**Why it happens.** Families leave, so worked land between forest and village grows wild. Fruit stays on the trees. Undergrowth gives them cover. Nobody is there to fear. Bear numbers have grown too. [7, 11]
 
 ## What Japan has tried
 
 | Attempt | What it does | Why it falls short |
 |---|---|---|
 | Culling | A record 14,601 bears killed in fiscal 2025 [5] | The empty village and its fruit are still there for the next bear |
-| Hunters | The front line | Ageing and shrinking in number |
+| Hunters | About 200,000 licence holders [11] | Most are 60 or older |
 | Soldiers in Akita, 2025 | Set traps and carried hunters [6] | Not allowed to shoot, and they don't live there |
 | "Monster Wolf" robots, from about $4,000 | Plays more than 50 recorded sounds, including human voices [7] | One machine with a fixed playlist. We found no controlled study of how long bears stay scared |
-| High-frequency sound walls | On trial | Researchers say proof will take years |
+| High-frequency sound (Yamanashi trial) | Kept out 80% of deer [10] | After four weeks the deer got used to it |
 
 ## The clue
 
@@ -82,5 +82,8 @@ The simulation on the page uses rules and numbers we made up. It is not evidence
 8. Manlick and others, Current Biology, June 2026: https://research.fs.usda.gov/download/treesearch/80689.pdf
 9. Iwate University: https://www.iwate-u.ac.jp/info/news/2025/09/006937.html
 
-All nine were opened and checked. The interactive page lists 22 sources and marks which were read in full.
+10. Yamanashi Prefecture, deer deterrent trial: https://www.pref.yamanashi.jp/documents/89105/h30chojugai3.pdf
+11. Nippon.com, Japan's bear crisis: https://www.nippon.com/en/in-depth/d01186/
+
+Every source here and on the interactive page was opened and read.
 Kiyo, Hana and the village of Yatsuya are fictional.
