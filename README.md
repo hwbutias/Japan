@@ -7,3 +7,5 @@ An interactive pitch for an invention for Japan's emptying, bear-troubled villag
 - `RUSUBAN.md`: the whole idea as text, with sources.
 
 It's a static site, so any static host works with no build step.
+
+- `JUDGES-QA.md`: short spoken answers to the questions judges are likely to ask.

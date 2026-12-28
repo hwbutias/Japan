@@ -52,6 +52,8 @@ canvas{display:block;width:100%;height:auto}
 .tried div{border-top:1px solid #ffffff90;padding-top:14px;display:grid;gap:8px;align-content:start}
 .ratio{display:grid;gap:14px}.ratio div{display:grid;gap:4px}.ratio i{display:block;height:34px;background:#5f98a5}.ratio .v i{background:var(--lamp);height:76px}.ratio b{font-size:17px}
 .dark .facts{display:grid;gap:18px}.facts p{border-top:1px solid #ffffff50;padding-top:14px}
+.night{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.night figure{margin:0;display:grid;gap:10px;align-content:start}.night h3{font-size:26px}.night figcaption{min-height:3.2em;font-size:18px}.night .o canvas{outline:4px solid var(--lamp)}.ctl{display:flex;gap:12px;flex-wrap:wrap}
+#hard{display:grid;gap:18px;background:var(--deep);color:#fff;padding:clamp(24px,4vw,52px)}#hard h3{font-size:clamp(26px,3vw,38px)}#hard p{font-size:18px}#hard .pilot p{font-size:17px}
 /* how */
 #how svg{width:100%;height:auto;display:block;background:var(--night)}
 #how .g{opacity:.16;transition:opacity .5s}#how .g.on{opacity:1}
@@ -74,13 +76,13 @@ canvas{display:block;width:100%;height:auto}
 #src ol{columns:2;column-gap:50px;padding-left:22px;margin:0;font-size:15px;line-height:1.5}#src li{break-inside:avoid;margin-bottom:10px;padding-left:4px;overflow-wrap:anywhere}#src a{color:inherit}
 li:target{background:#fff3;outline:2px solid var(--lamp)}
 #end{position:relative;color:#3a1c12}#end div{position:absolute;left:max(5vw,16px);top:7%;max-width:46vw}
-@media(max-width:900px){#years div:nth-child(16) span{display:none}
+@media(max-width:900px){.name b{display:block;margin-bottom:4px}#years div:nth-child(16) span{display:none}
  #top header{position:static;max-width:none;padding:28px 16px 4px}
  #fams{grid-template-columns:repeat(4,minmax(0,1fr))}
  .two,.sim{grid-template-columns:minmax(0,1fr)}.tried,.pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chain{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  #steps{grid-template-columns:repeat(2,minmax(0,1fr))}#src ol{columns:1}}
-@media(max-width:560px){.tried,.pilot,.chain,.lim,.pair{grid-template-columns:minmax(0,1fr)}.lim h3{padding-bottom:0}.lim p{border:0;padding-top:0}
+@media(max-width:560px){.night{grid-template-columns:minmax(0,1fr)}.tried,.pilot,.chain,.lim,.pair{grid-template-columns:minmax(0,1fr)}.lim h3{padding-bottom:0}.lim p{border:0;padding-top:0}
  #how svg{width:780px}#end div{max-width:88vw;top:4%}#end h2{font-size:25px}#fams button{padding:6px 4px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#how .g{transition:none}}
 </style></head><body>
@@ -172,6 +174,15 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
  </div>
 </div></section>
 
+<section class="band dark" id="twice"><div class="in">
+ <div class="two"><h2>The same night, twice</h2><p>One village, one bear, one tree full of fruit. First with the houses left empty, then with Rusuban running. The orange trail is what the heat cameras see. This is an illustration of the idea, not footage or a result.</p></div>
+ <div class="night">
+  <figure><h3>Rusuban off</h3><canvas id="off" width="1600" height="900" role="img" aria-label="The village with Rusuban off. The bear walks past dark houses to the persimmon tree."></canvas><figcaption id="offt"></figcaption></figure>
+  <figure class="o"><h3>Rusuban on</h3><canvas id="on" width="1600" height="900" role="img" aria-label="The village with Rusuban on. Houses light up in turn and the bear runs back to the forest."></canvas><figcaption id="ont"></figcaption></figure>
+ </div>
+ <div class="ctl"><button id="again">Pause</button><button id="restart">Start again</button></div>
+</div></section>
+
 <section class="band dawn"><div class="in">
  <div class="two"><h2>Take it apart and see what breaks</h2><p>A toy model of 12 bears over 60 autumn nights. A bear that comes down may flee, and each empty threat makes it a little braver. Fruit brings it back. <b>We made up the rules and the numbers. Nothing here has been measured in a real village.</b> It shows which parts of the idea the rest depends on, so we know what to test first.</p></div>
  <div class="sim">
@@ -186,8 +197,17 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 
 <section class="band white"><div class="in">
  <div class="two"><h2>Why this could work where the wolf falls short</h2><p>So why not buy more Monster Wolves? A wolf is one machine with a playlist. Rusuban is a whole village acting together: lights, footsteps, shutters and kitchen sounds that follow what real families are doing tonight and pass from house to house as the bear moves. Our hypothesis is that bears will be slower to get used to that. It still needs testing. Recorded voices aren’t our invention, since the wolf has them too. The coordination and the real lives behind it are. It turns the surplus Japan has most of, empty houses, into the thing it’s running out of, neighbours. We searched in English and Japanese and found no project that links former residents’ daily lives to empty homes to deter wildlife.</p></div>
+ <div id="hard">
+  <h3>What happens when bears realise nobody is actually inside?</h3>
+  <p>Some will. An Iwate University expert says some town bears already ignore human noise,<sup><a href="#s21">21</a></sup> so we plan for it. Rusuban isn’t meant to fool a bear for ever. It’s meant to slow that learning down, and to notice when it happens.</p>
+  <div class="pilot">
+   <div><h3 style="font-size:21px">Give it less to learn</h3><p>Houses stay silent until a bear is near. Each clip plays once, and the rooms, order and timing follow real evenings, so there’s no fixed pattern to work out.</p></div>
+   <div><h3 style="font-size:21px">Make it sometimes true</h3><p>On some nights a trained wildlife warden and dog really are there. A bear can’t safely bet that the house is empty.</p></div>
+   <div><h3 style="font-size:21px">Know when to stop</h3><p>The cameras record whether each bear leaves. If one stays twice, the houses go quiet and the professionals take over. The field trial below tests whether the effect lasts.</p></div>
+  </div>
+  <p><b>Getting used to it is still our biggest risk, and only a field trial can settle it.</b></p>
+ </div>
  <div class="lim">
-  <h3>Bears could still get used to it</h3><p>This is the biggest risk. An Iwate University expert says some town bears already ignore human noise.<sup><a href="#s21">21</a></sup> So houses stay silent until a bear is near, scenes don’t repeat, and people sometimes really come. Bears that already know towns still need trained teams.</p>
   <h3>Bears could just come later at night</h3><p>In Alaska, 41% of animal detections were at night where human sounds played, against 22% where they didn’t.<sup><a href="#s17">17</a></sup> The forest-edge sensors work in the dark, and families in other time zones cover the small hours.</p>
   <h3>A cornered bear is dangerous</h3><p>Houses wake only on the village side, and the way uphill always stays dark and quiet. If a bear is already among the houses, the system stays silent and calls people.</p>
   <h3>Owners can be hard to find</h3><p>Start with families who still pay tax on, visit or tend graves near the old house. A hamlet doesn’t need every house, only a line of them between forest and people.</p>

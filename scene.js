@@ -98,6 +98,13 @@ function village(c,o){const P=o.pal,t=o.t||0;c.save();if(o.cam){const[x,y,z]=o.c
  if(b&&B[1]>=700)draw();
  o.extra?.(c);c.restore()}
 
+function rings(c,i,age){if(age<0||age>2.2)return;const[x,y,k]=HOUSES[i];c.lineWidth=5;c.strokeStyle='#ffd27a';for(let n=0;n<3;n++){const u=age/1.5-n*.22;if(u<=0||u>=1)continue;c.globalAlpha=(1-u)*.9;c.beginPath();c.ellipse(x,y-40*k,60*k+u*230,(60*k+u*230)*.5,0,0,TAU);c.stroke()}c.globalAlpha=1}
+function track(c,p,o={}){// dotted trail, marker ring and, when it is scared, a burst above the head
+ const[x,y]=onPath(p),k=lerp(.5,.95,clamp((y-520)/320));c.fillStyle='#ff9a5c';
+ for(let q=(o.from??0);o.flee?q>=p:q<=p;q+=o.flee?-.022:.022){const[X,Y]=onPath(q);c.globalAlpha=.75;c.beginPath();c.arc(X,Y+4,4.5,0,TAU);c.fill()}
+ c.globalAlpha=.95;c.strokeStyle='#ff9a5c';c.lineWidth=4;c.setLineDash([12,9]);c.beginPath();c.ellipse(x+6,y-38*k,118*k,74*k,0,0,TAU);c.stroke();c.setLineDash([]);
+ if(o.scared){c.strokeStyle='#fff';c.lineWidth=6;c.lineCap='round';for(const A of[-2.2,-1.57,-.94]){c.beginPath();c.moveTo(x+Math.cos(A)*88*k,y-40*k+Math.sin(A)*92*k);c.lineTo(x+Math.cos(A)*122*k,y-40*k+Math.sin(A)*138*k);c.stroke()}}c.globalAlpha=1}
+
 // people --------------------------------------------------------------
 function person(c,x,y,s,o){c.save();c.translate(x,y);c.scale(s*(o.flip?-1:1),s);
  const skin=o.skin||'#f3cba8',sh=mix(skin,'#b5653a',.3);

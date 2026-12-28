@@ -52,7 +52,7 @@ Voices alone aren't new, because the Monster Wolf has them. What's new is that t
 
 ## What could go wrong
 
-- **Bears may still get used to it.** This is the biggest risk. Bears that already know towns still need trained teams.
+- **Bears may realise nobody is inside.** This is the biggest risk, and some will. Rusuban aims to slow that learning, not to fool a bear for ever. Houses stay silent until a bear is near, clips never repeat, a trained warden and dog are sometimes really there, and if a bear stays twice the houses go quiet and professionals take over. Only a field trial can show whether the effect lasts.
 - **They may come later at night.** In Alaska, 41% of detections were at night where human sounds played, against 22% where they didn't. [8]
 - **A cornered bear is dangerous.** If one is already among the houses, the system stays silent and calls people.
 - **It doesn't bring anyone back to live.** It buys time.
