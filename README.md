@@ -9,3 +9,4 @@ An interactive pitch for an invention for Japan's emptying, bear-troubled villag
 It's a static site, so any static host works with no build step.
 
 - `JUDGES-QA.md`: short spoken answers to the questions judges are likely to ask.
+- `DEMO-60S.md`: a 60-second script for the live demo.

@@ -33,7 +33,7 @@ So the signal must be human and must never loop. The best source of that is huma
 
 1. **A family lives its evening.** Hana gets home in Tokyo and turns on the light. A small hub notices simple things: a light, a kettle, a door.
 2. **The moment travels.** One event leaves her flat: "light on, 21:14".
-3. **The forest edge listens.** Heat cameras and ground sensors spot a bear and guess its path. Until then every house stays quiet, because fear is a limited supply.
+3. **The forest edge listens.** Heat cameras and ground sensors at the forest edge spot a bear and guess its path. They face the fields, never the homes. Until then every house stays quiet, because fear is a limited supply.
 4. **The right house wakes.** A small AI picks a house between the bear and the people. The lamp glows, a voice comes from the kitchen, footsteps cross the floor, a shutter rattles, woodsmoke drifts. As the bear moves, the next house picks it up. The way uphill stays dark and open.
 5. **Sometimes it's true.** Some nights a warden and dog really are there. In October, families come home to pick the fruit. The threat stays honest and the reward is gone.
 
@@ -52,7 +52,7 @@ Voices alone aren't new, because the Monster Wolf has them. What's new is that t
 
 ## What could go wrong
 
-- **Bears may realise nobody is inside.** This is the biggest risk, and some will. Rusuban aims to slow that learning, not to fool a bear for ever. Houses stay silent until a bear is near, clips never repeat, a trained warden and dog are sometimes really there, and if a bear stays twice the houses go quiet and professionals take over. Only a field trial can show whether the effect lasts.
+- **Bears may realise nobody is inside.** This is the biggest risk, and some will. Rusuban aims to slow that learning, not to fool a bear for ever. Houses stay silent until a bear is near, clips never repeat, a trained warden and dog are sometimes really there, and any immediate danger goes to professionals at once. We propose that after two stays the houses go quiet and professionals take over, a limit wildlife experts would need to check. Only a field trial can show whether the effect lasts.
 - **They may come later at night.** In Alaska, 41% of detections were at night where human sounds played, against 22% where they didn't. [8]
 - **A cornered bear is dangerous.** If one is already among the houses, the system stays silent and calls people.
 - **It doesn't bring anyone back to live.** It buys time.

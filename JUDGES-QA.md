@@ -3,7 +3,7 @@
 Short answers you can say out loud.
 
 **What happens when bears realise nobody is actually inside?**
-"Some will, and we plan for that. We're not trying to fool a bear for ever. We're slowing down how fast it learns. The houses stay silent until a bear is near, no clip plays twice, and on some nights a trained warden and a dog really are there, so the bear can't safely bet the house is empty. If a bear stays twice, the houses go quiet and professionals take over. It's still our biggest risk, and that's exactly what our field trial tests."
+"Some will, and we plan for that. We're not trying to fool a bear for ever. We're slowing down how fast it learns. The houses stay silent until a bear is near, no clip plays twice, and on some nights a trained warden and a dog really are there, so the bear can't safely bet the house is empty. Any immediate danger goes straight to professionals. Otherwise we propose a limit of two stays before they take over, and we'd want wildlife experts to check that number. It's still our biggest risk, and that's exactly what our field trial tests."
 
 **Why not just buy more Monster Wolves?**
 "A Monster Wolf is one machine with a playlist. Rusuban is a whole village acting together, following what real families are doing that night and moving from house to house with the bear. We think that's harder to get used to. We still have to prove it."
@@ -16,7 +16,7 @@ Short answers you can say out loud.
 "No. It's a concept. The simulation on our page uses numbers we made up, to show which parts matter most. The trial we propose has six villages, and it tells us when to stop if we're wrong."
 
 **Isn't this spying on families?**
-"It never streams sound or video. It sends one agreed event at a time, like 'light on, 21:14'. The sounds are clips families choose to record, and each is deleted after it plays."
+"It never streams sound or video. It sends one agreed event at a time, like 'light on, 21:14'. The sounds are clips families choose to record, and each is deleted after it plays. The only cameras are wildlife cameras at the forest edge. They face the fields, never the homes."
 
 **What about burglars, or visitors who think someone is home?**
 "Every box carries a sign saying what it is, and the houses only wake when a bear is near."
