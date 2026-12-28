@@ -1,0 +1,75 @@
+# Rusuban 留守番: the house that minds itself
+
+**In one sentence:** when a bear walks into an emptying Japanese village, the abandoned houses come alive with the real evening routines of the families who left them, so the bear meets a village instead of a gap.
+
+## The problem
+
+- Bears injured or killed **238 people** in Japan in fiscal 2025, **13** fatally. Both are records. From April to the end of November 2026 it was 80 people, 6 fatally. [1]
+- Reported sightings went from 24,348 (fiscal 2023) to **50,801** (fiscal 2025). [2]
+- In **40.2%** of settlements in Japan's disadvantaged rural areas, at least half the residents are 65 or older. In 2019 it was 29.2%. [3]
+- Japan has **9 million** vacant homes, 13.8% of all housing. [4]
+
+**Why it happens.** Families leave, so worked land between forest and village grows wild. Fruit stays on the trees. Empty houses give cover. Nobody is there to fear. Bear numbers have grown too.
+
+## What Japan has tried
+
+| Attempt | What it does | Why it falls short |
+|---|---|---|
+| Culling | A record 14,601 bears killed in fiscal 2025 [5] | The empty village and its fruit are still there for the next bear |
+| Hunters | The front line | Ageing and shrinking in number |
+| Soldiers in Akita, 2025 | Set traps and carried hunters [6] | Not allowed to shoot, and they don't live there |
+| "Monster Wolf" robots, from about $4,000 | Plays more than 50 recorded sounds, including human voices [7] | One machine with a fixed playlist. We found no controlled study of how long bears stay scared |
+| High-frequency sound walls | On trial | Researchers say proof will take years |
+
+## The clue
+
+- In Alaska, bears, eagles and ravens were about **2 times** as likely to flee vehicle noise as gull calls, and **almost 10 times** as likely to flee human voices. [8]
+- A 2025 Iwate University study found bears, boar and deer all fled human voices more than bear bells. [9]
+- But animals get used to anything that repeats and never has consequences.
+
+So the signal must be human and must never loop. The best source of that is human life.
+
+## How it works
+
+1. **A family lives its evening.** Hana gets home in Tokyo and turns on the light. A small hub notices simple things: a light, a kettle, a door.
+2. **The moment travels.** One event leaves her flat: "light on, 21:14".
+3. **The forest edge listens.** Heat cameras and ground sensors spot a bear and guess its path. Until then every house stays quiet, because fear is a limited supply.
+4. **The right house wakes.** A small AI picks a house between the bear and the people. The lamp glows, a voice comes from the kitchen, a shutter rattles, woodsmoke drifts. As the bear moves, the next house picks it up. The way uphill stays dark and open.
+5. **Sometimes it's true.** Some nights a warden and dog really are there. In October, families come home to pick the fruit. The threat stays honest and the reward is gone.
+
+**For Kiyo, 84, the last resident:** a glass wind chime rings when a neighbour's house wakes. Somebody is home, and a bear is about, so stay in.
+**For Hana:** a lamp glows when Kiyo's kettle boils. If it stays dark, someone calls.
+
+## The privacy rule
+
+Rusuban never streams sound or video. It sends single, agreed events. Sounds are short clips a family recorded for the house. Each plays once and is deleted. No cameras in homes, no open microphones, no cloned voices, no imitation of the dead.
+
+## What's new
+
+Voices alone aren't new, because the Monster Wolf has them. What's new is that the signal **follows what real families are doing tonight**, **moves from house to house with the bear**, and is **sometimes backed by a real person**. It turns the surplus Japan has most of, empty houses, into what it's running out of, neighbours. We searched in English and Japanese and found no project that does this. That is not proof that none exists.
+
+## What could go wrong
+
+- **Bears may still get used to it.** This is the biggest risk. Bears that already know towns still need trained teams.
+- **They may come later at night.** That happened in Alaska.
+- **A cornered bear is dangerous.** If one is already among the houses, the system stays silent and calls people.
+- **It doesn't bring anyone back to live.** It buys time.
+
+## How we'd test it
+
+Six similar hamlets. One season of listening only. The next season, two get Rusuban, two get the same boxes playing a loop, two get only fruit picking. If bears flee Rusuban no more than the loop by week eight, the central idea is wrong.
+
+## Sources
+
+1. Environment Ministry, injuries by year, provisional, 4 Dec 2026: https://www.env.go.jp/nature/choju/effort/effort12/injury-qe.pdf
+2. Environment Ministry, sightings, provisional: https://www.env.go.jp/nature/choju/effort/effort12/syutubotu.pdf
+3. Land and Internal Affairs ministries, settlement survey: https://www.mlit.go.jp/kokudoseisaku/content/001903319.pdf
+4. Statistics Bureau, 2023 Housing and Land Survey: https://www.stat.go.jp/data/jyutaku/2023/pdf/g_kekka.pdf
+5. The Star: https://www.thestar.com.my/aseanplus/aseanplus-news/2026/05/13/50000-bear-sightings-in-past-year
+6. NPR/AP: https://www.npr.org/2025/11/06/nx-s1-5600582/japan-bear-attacks
+7. CBS News/AFP: https://www.cbsnews.com/amp/news/monster-wolf-robots-scare-bears-japan/
+8. ScienceAlert, on papers in Current Biology: https://www.sciencealert.com/theres-one-predator-that-terrifies-bears-and-mountain-lions-alike
+9. Iwate University: https://www.iwate-u.ac.jp/info/news/2025/09/006937.html
+
+All nine were opened and checked. The interactive page lists 22 sources and marks which were read in full.
+Kiyo, Hana and the village of Yatsuya are fictional.

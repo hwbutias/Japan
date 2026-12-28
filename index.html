@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The eighth house</title>
+<meta name="claude:search" content="An illustrated interactive story and invention pitch about Rusuban, a system that lets empty Japanese village houses act lived-in to keep bears away. Visitors wake houses in a night scene, watch a short animated film, step through how it works, and test a small simulation of bear habituation. Woodblock-print look in deep blue and persimmon orange. Also: concept pitch, animated short, explainer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--night:#0f3442;--deep:#0a2631;--ink:#10303c;--kaki:#c9411a;--lamp:#ffd27a;--dawn:#f9cdb6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--ink);font:17px/1.6 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Shippori Mincho B1","Hiragino Mincho ProN","Noto Serif JP",Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,68px)}h2{font-size:clamp(31px,3.8vw,50px);max-width:20ch}h3{font-size:22px;line-height:1.25}
+p{margin:0;max-width:64ch;text-wrap:pretty}
+.band{padding:clamp(52px,7vw,104px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:clamp(24px,3vw,44px)}
+.dark{background:var(--deep);color:#eaf4f3}.white{background:#fff}.kaki{background:var(--kaki);color:#fff}.dawn{background:var(--dawn)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+sup a{color:inherit;text-decoration:none;font-size:13px;padding:0 2px;border-bottom:1px solid}
+button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:0;border-radius:3px;cursor:pointer;background:var(--lamp);color:#1b2c33}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #10303c}
+canvas{display:block;width:100%;height:auto}
+/* hero */
+#top{position:relative;color:#fff;background:var(--night)}
+#top header{position:absolute;z-index:1;left:max(5vw,16px);top:clamp(20px,4vw,60px);max-width:min(620px,48vw);display:grid;gap:16px;pointer-events:none}
+#top header p{max-width:44ch;font-size:18px}
+#hero{cursor:pointer;touch-action:manipulation}
+.play{background:#06191f;padding:18px max(5vw,16px) 22px;display:grid;gap:12px}
+#say{font-size:18px;min-height:1.6em;max-width:none}
+#fams{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+#fams button{background:#1d4a5a;color:#fff;padding:6px 8px;font-size:15px;line-height:1.25}
+#fams small{display:block;font-weight:400;font-size:13px;color:#c7dde0}
+#fams button.on{background:var(--lamp);color:#1b2c33}#fams button.on small{color:#1b2c33}
+/* film */
+#film{background:#000;aspect-ratio:16/9}
+.bar{display:flex;gap:12px;align-items:center;background:#06191f;padding:10px 12px}.bar input{flex:1;accent-color:var(--lamp);height:44px}
+.bar output{font-variant-numeric:tabular-nums;font-size:15px}
+/* numbers */
+.pairs{display:grid;gap:26px}
+.pair{display:grid;grid-template-columns:minmax(0,15ch) minmax(0,1fr);gap:6px 24px;align-items:center;border-top:2px solid var(--ink);padding-top:18px}
+.pair .r{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 12px;align-items:center;font-size:15px}
+.b{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}.b i{height:24px;background:#8fb0b6;display:block;flex:none}.b.now i{background:var(--kaki);height:40px}.b.now{font:800 clamp(24px,3vw,38px)/1 "Shippori Mincho B1",serif}
+#years{display:grid;grid-template-columns:repeat(19,minmax(0,1fr));gap:clamp(2px,.7vw,10px);align-items:end;height:330px;margin-top:20px;border-bottom:2px solid var(--ink)}
+#years div{position:relative;background:#8fb0b6;display:flex;align-items:end}#years i{background:var(--kaki);width:100%}#years .hi{background:var(--ink)}#years .part{background:repeating-linear-gradient(135deg,#8fb0b6 0 5px,#fff 5px 9px)}
+#years b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:15px}#years .hi b{font:800 clamp(22px,2.6vw,34px)/1.2 "Shippori Mincho B1",serif}#years span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:14px;padding-top:6px;white-space:nowrap}#years+*{margin-top:30px}
+.pairs{margin-top:20px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:0}
+.chain li{padding:18px 22px 0 0;border-top:6px solid var(--ink);position:relative}.chain li:last-child{border-color:var(--kaki)}
+.chain h3{margin-bottom:6px}
+.tried{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 40px}
+.tried div{border-top:1px solid #ffffff90;padding-top:14px;display:grid;gap:8px;align-content:start}
+.ratio{display:grid;gap:14px}.ratio div{display:grid;gap:4px}.ratio i{display:block;height:34px;background:#5f98a5}.ratio .v i{background:var(--lamp);height:76px}.ratio b{font-size:17px}
+.dark .facts{display:grid;gap:18px}.facts p{border-top:1px solid #ffffff50;padding-top:14px}
+/* how */
+#how svg{width:100%;height:auto;display:block;background:var(--night)}
+#how .g{opacity:.16;transition:opacity .5s}#how .g.on{opacity:1}
+#steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#steps button{background:#e6eeee;color:var(--ink);text-align:left;font-size:16px;line-height:1.25}
+#steps button[aria-pressed=true]{background:var(--ink);color:#fff}
+#steptext{font-size:19px;min-height:6.4em;max-width:72ch}
+.scroll{overflow-x:auto}
+/* sim */
+.sim{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.sw{display:grid;gap:10px}.sw label{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;padding:14px;background:#fff;cursor:pointer;border-radius:3px}
+.sw input{width:24px;height:24px;accent-color:var(--kaki);margin:0}.sw small{grid-column:2;font-size:15px;line-height:1.4}
+#chart{width:100%;height:380px;display:block;overflow:visible}
+#chart text{font:700 15px "Zen Kaku Gothic New",sans-serif;fill:var(--ink)}#chart .ax{font-weight:400;font-size:13px}
+#res{font-size:20px;max-width:none}
+.lim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:0 40px}.lim>*{border-top:1px solid #10303c55;padding:16px 0}
+.lim h3{font-size:20px}
+.pilot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.pilot h3{margin-bottom:6px}
+#src ol{columns:2;column-gap:50px;padding-left:22px;margin:0;font-size:15px;line-height:1.5}#src li{break-inside:avoid;margin-bottom:10px;padding-left:4px;overflow-wrap:anywhere}#src a{color:inherit}
+li:target{background:#fff3;outline:2px solid var(--lamp)}
+#end{position:relative;color:#3a1c12}#end div{position:absolute;left:max(5vw,16px);top:7%;max-width:46vw}
+@media(max-width:900px){
+ #top header{position:static;max-width:none;padding:28px 16px 4px}
+ #fams{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .two,.sim{grid-template-columns:minmax(0,1fr)}.tried,.pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chain{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+ #steps{grid-template-columns:repeat(2,minmax(0,1fr))}#src ol{columns:1}}
+@media(max-width:560px){#years div:nth-child(16) span{display:none}.tried,.pilot,.chain,.lim,.pair{grid-template-columns:minmax(0,1fr)}.lim h3{padding-bottom:0}.lim p{border:0;padding-top:0}
+ #how svg{width:780px}#end div{max-width:88vw;top:4%}#end h2{font-size:25px}#fams button{padding:6px 4px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#how .g{transition:none}}
+</style></head><body>
+
+<section id="top">
+ <header>
+  <h1>Seven houses went dark. A bear came down.</h1>
+  <p>Kiyo, 84, is the last light in a mountain village. She can’t bring her neighbours back. But their houses can still answer the dark.</p>
+ </header>
+ <canvas id="hero" width="1600" height="900" role="img" aria-label="Night in a mountain village of eight thatched houses. Only one is lit. A bear walks from the forest towards a persimmon tree."></canvas>
+ <div class="play">
+  <p id="say" aria-live="polite">The bear wants Kiyo’s persimmons. Wake a house in its way.</p>
+  <div id="fams"></div>
+ </div>
+</section>
+
+<section class="band dark" id="story"><div class="in">
+ <div class="two"><h2>The film: “The Eighth House”</h2><p>Ninety seconds, with sound. The village, Kiyo and Hana are fictional. The problem isn’t: in about 40% of settlements in Japan’s disadvantaged rural areas, at least half the residents are 65 or older.<sup><a href="#s5">5</a></sup></p></div>
+ <div>
+  <canvas id="film" width="1600" height="900" role="img" aria-label="Animated short film with captions"></canvas>
+  <div class="bar"><button id="pp">Play the film</button><input id="seek" type="range" min="0" max="92" step="0.1" value="0" aria-label="Film position"><output id="tc">0:00</output></div>
+ </div>
+</div></section>
+
+<section class="band white"><div class="in">
+ <div class="two"><h2>When people leave, the mountain moves in</h2>
+ <p>In the year to March 2026, bears injured or killed 238 people in Japan, 13 of them fatally. Both are records.<sup><a href="#s1">1</a></sup> The government now calls bears a serious threat to public safety.<sup><a href="#s3">3</a></sup> This year is quieter so far, with 80 people hurt or killed by the end of November, 6 of them fatally. The numbers swing with the nut harvest,<sup><a href="#s11">11</a></sup> and scientists say there are more bears too.<sup><a href="#s13">13</a></sup> But the bad years are getting worse.</p></div>
+ <div><p><b>People hurt or killed by bears in Japan, by fiscal year.</b> Deaths are shown in red.<sup><a href="#s1">1</a></sup></p><div id="years" role="img" aria-label="Column chart: 55 people in fiscal 2008, 219 in 2023, 85 in 2024, 238 in 2025 and 80 by the end of November 2026"></div></div>
+ <div class="pairs" id="pairs"></div>
+ <ol class="chain">
+  <li><h3>Families leave</h3><p>Japan has 9 million vacant homes, 13.8% of all housing. Some 3.85 million aren’t for rent, for sale or second homes.<sup><a href="#s6">6</a></sup></p></li>
+  <li><h3>The buffer grows wild</h3><p>Worked land between village and forest used to keep bears back. A 40-year study ties the spread of large mammals to abandoned farmland and less snow.<sup><a href="#s7">7</a></sup></p></li>
+  <li><h3>The fruit stays on the trees</h3><p>A study of 651 bears killed in Shimane found well-fed animals near homes even in years of few acorns, probably drawn by leftover fruit.<sup><a href="#s8">8</a></sup></p></li>
+  <li><h3>Nobody is there to fear</h3><p>In Akita City, residents describe empty houses as cover: ways for bears to move through town unseen.<sup><a href="#s9">9</a></sup></p></li>
+ </ol>
+</div></section>
+
+<section class="band kaki"><div class="in">
+ <div class="two"><h2>Japan has tried almost everything except neighbours</h2><p>Each of these does something useful. None replaces what actually kept the bears away, which was a village full of people.</p></div>
+ <div class="tried">
+  <div><h3>Culling</h3><p>A record 14,601 bears were caught and killed in fiscal 2025, nearly triple the year before.<sup><a href="#s2">2</a></sup> It removes bears. It leaves the empty village and its fruit for the next one.</p></div>
+  <div><h3>Hunters</h3><p>Gun-licence holders fell from 297,000 in 1985 to 84,400 in 2021.<sup><a href="#s10">10</a></sup> Most licensed hunters are 60 or older.<sup><a href="#s11">11</a></sup></p></div>
+  <div><h3>Soldiers</h3><p>Troops went to Akita in November 2025 to set traps and carry hunters. They were not allowed to shoot. They brought hands to help, but no people to live there.<sup><a href="#s12">12</a></sup></p></div>
+  <div><h3>Robot wolves</h3><p>The “Monster Wolf” costs from about $4,000 and plays more than 50 recorded sounds, human voices among them.<sup><a href="#s13">13</a></sup> It’s still one machine with a fixed playlist. We found no controlled study of how long bears stay scared of it.</p></div>
+  <div><h3>Sound walls</h3><p>High-frequency devices are on trial in Toyama and Shirakawa, with encouraging early reports. The researchers say proof will take years.<sup><a href="#s14">14</a></sup> In one Yamanashi trial with deer, sound worked for about four weeks, then stopped.<sup><a href="#s15">15</a></sup></p></div>
+  <div><h3>Hard lessons</h3><p>In Whistler, Canada, bears hit with projectiles grew warier for a while but kept using the same places.<sup><a href="#s16">16</a></sup> Pain alone didn’t move them out.</p></div>
+ </div>
+</div></section>
+
+<section class="band dark"><div class="in">
+ <h2>The clue: bears run from us, not from our machines</h2>
+ <div class="two">
+  <div class="ratio" aria-label="Likelihood of fleeing compared with gull calls">
+   <p>How likely bears, eagles and ravens were to flee a salmon meal near Juneau, Alaska, compared with hearing a gull<sup><a href="#s17">17</a></sup></p>
+   <div><b>Gull calls: baseline</b><i style="width:10%"></i></div>
+   <div><b>Vehicles: 2 times</b><i style="width:20%"></i></div>
+   <div class="v"><b>People talking: almost 10 times</b><i style="width:100%"></i></div>
+  </div>
+  <div class="facts">
+   <p>In Japan, an award-winning 2025 study at Iwate University played sounds from speakers on camera traps. Bears, boar and deer all fled the human voice more often than the bear bell.<sup><a href="#s18">18</a></sup></p>
+   <p>In California’s Santa Cruz Mountains, recorded talking alone made pumas cut their activity and keep their distance.<sup><a href="#s19">19</a></sup></p>
+   <p>The catch is that animals get used to anything that repeats and never bites. Reviews find that random timing, new places and changing signals slow that down.<sup><a href="#s20">20</a></sup></p>
+   <p><b>So we need a human sound that never loops. The best source of it is human life.</b></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band white" id="how"><div class="in">
+ <div class="two"><h2>Rusuban: a house that minds itself</h2><p>留守番 <i>rusuban</i> is the person who minds the home while everyone else is out. Ours is a small box in each empty house, linked to the family who left it. When they live their evening, the old house can live it too.</p></div>
+ <div class="scroll"><svg id="diag" viewBox="0 0 1200 520" role="img" aria-label="Diagram: a city flat sends a signal to an empty village house, while sensors at the forest edge track a bear">
+  <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2c39"/><stop offset="1" stop-color="#2f7182"/></linearGradient></defs>
+  <rect width="1200" height="520" fill="url(#sk)"/>
+  <path d="M430 330Q560 210 700 300T960 200T1200 250V520H430Z" fill="#1d5160"/>
+  <path d="M0 440Q300 420 600 436T1200 400V520H0Z" fill="#0d2f3a"/>
+  <g class="g" data-s="0"><path d="M40 440V90H270V440Z" fill="#46707c"/><path d="M270 90l34 22V440H270Z" fill="#234954"/><g id="flat"></g><rect x="108" y="222" width="94" height="72" fill="#ffd27a"/><circle cx="146" cy="250" r="11" fill="#1b2c33"/><path d="M128 294q0-30 18-32q12 0 16 10l22-22 5 5-22 28v11Z" fill="#1b2c33"/><text x="40" y="478" class="t">Hana’s flat, Tokyo</text></g>
+  <g class="g" data-s="1"><path id="wire" d="M205 250C330 90 470 90 585 330" fill="none" stroke="#ffd27a" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/><circle r="9" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite" path="M205 250C330 90 470 90 585 330"/></circle><rect x="318" y="78" width="196" height="64" rx="4" fill="#fff"/><text x="332" y="105" style="fill:#10303c" class="t">“light on, 21:14”</text><text x="332" y="129" style="fill:#10303c" class="s">an event, not a video</text></g>
+  <g class="g" data-s="2"><path d="M930 440V292M930 292l-14 0h28" stroke="#dfe9e6" stroke-width="7" fill="none"/><rect x="908" y="272" width="44" height="26" rx="4" fill="#dfe9e6"/><circle cx="940" cy="285" r="7" fill="#c9411a"/><path d="M950 285L1165 330V420Z" fill="#c9411a" opacity=".35"/><g fill="#081a21"><path d="M1010 420C1000 372 1040 352 1072 362C1092 350 1112 352 1120 364C1136 350 1158 356 1160 374L1174 388Q1174 396 1158 396L1140 420Z" transform="translate(2176 0) scale(-1 1)"/><path d="M1034 410h22v28h-22zM1062 410h20v28h-20zM1112 410h22v28h-22zM1140 410h20v28h-20z"/></g><text x="880" y="478" class="t">Eyes at the forest edge</text></g>
+  <g class="g" data-s="3"><path d="M520 440V340H760V440Z" fill="#2b2119"/><path d="M536 354h208v86H536z" fill="#ffd27a"/><path d="M588 354v86M640 354v86M692 354v86M536 396h208" stroke="#6b4a24" stroke-width="3"/><path d="M480 350Q545 310 575 220H705Q735 310 800 350Q640 366 480 350Z" fill="#7b8f86"/><path d="M640 220H705Q735 310 800 350Q720 358 660 358Z" fill="#a9b9a8"/><rect x="566" y="208" width="148" height="16" rx="6" fill="#4b5a52"/><rect x="604" y="404" width="40" height="34" rx="4" fill="#fff"/><circle cx="624" cy="421" r="9" fill="#c9411a"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M812 380q14 18 0 38M832 368q24 30 0 62M852 356q34 42 0 86"/></g><text x="500" y="478" class="t">Lamp, voice, shutters, woodsmoke</text></g>
+  <g class="g" data-s="4"><path d="M400 440V340Q396 300 370 280M400 340Q408 310 440 292M400 360Q420 340 452 340" stroke="#4a3020" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="#ee6a35"><circle cx="368" cy="290" r="9"/><circle cx="446" cy="304" r="9"/><circle cx="456" cy="352" r="9"/><circle cx="416" cy="322" r="9"/></g><path d="M330 440L388 300M352 440L406 306M340 416h22M351 390h20M362 362h20M373 336h18" stroke="#f3dcb4" stroke-width="5"/><circle cx="350" cy="336" r="12" fill="#f6d6b8"/><path d="M336 392q0-42 16-42t18 42Z" fill="#fff"/><text x="318" y="506" class="t">Real people, sometimes</text></g>
+  <style>.t{font:700 19px "Zen Kaku Gothic New",sans-serif;fill:#fff}.s{font:16px "Zen Kaku Gothic New",sans-serif}</style>
+ </svg></div>
+ <div id="steps"></div>
+ <p id="steptext" aria-live="polite"></p>
+ <div class="pilot">
+  <div><h3>Kiyo gets a wind chime</h3><p>A small glass <i>fūrin</i> under her eaves rings when a neighbour’s house wakes. It means two things: somebody is home, and a bear is about, so stay in. No app, no screen, no alarm.</p></div>
+  <div><h3>Hana gets a lamp</h3><p>The line runs both ways. When Kiyo’s kettle boils in the morning, a lamp glows in the city flats. If it stays dark, someone calls her. Japan already trusts kettles for this: Zojirushi has sold a watch-over model since 2001.<sup><a href="#s22">22</a></sup></p></div>
+  <div><h3>Nobody gets watched</h3><p>Rusuban never streams sound or video. It sends single, agreed events such as “light on, 21:14”. No cameras in homes, no open microphones, no cloned voices, no imitation of the dead. A family can stop any time, and every box carries a sign.</p></div>
+ </div>
+</div></section>
+
+<section class="band dawn"><div class="in">
+ <div class="two"><h2>Take it apart and see what breaks</h2><p>A toy model of 12 bears over 60 autumn nights. A bear that comes down may flee, and each empty threat makes it a little braver. Fruit brings it back. The rules are ours and the numbers are illustrative. What it shows is the shape of the argument, not a forecast.</p></div>
+ <div class="sim">
+  <div class="sw">
+   <label><input type="checkbox" id="vary" checked><b>Follow real lives</b><small>Off: every house plays the same recording.</small></label>
+   <label><input type="checkbox" id="real" checked><b>Sometimes it’s true</b><small>On one alarm in eight, a warden with a dog really is there.</small></label>
+   <label><input type="checkbox" id="pick" checked><b>Pick the persimmons</b><small>Off: the reward stays on the tree.</small></label>
+  </div>
+  <div><p id="res" aria-live="polite"></p><svg id="chart" role="img" aria-label="Bears reaching the houses per night over 60 nights"></svg></div>
+ </div>
+</div></section>
+
+<section class="band white"><div class="in">
+ <div class="two"><h2>Why this could work where the wolf falls short</h2><p>The Monster Wolf already uses recorded voices, so the voice alone isn’t our invention. What’s new is where the signal comes from. A wolf has a playlist. Rusuban follows what real families are doing tonight, moves from house to house with the bear, and is sometimes backed by a real person. It turns the surplus Japan has most of, empty houses, into the thing it’s running out of, neighbours. We searched in English and Japanese and found no project that links former residents’ daily lives to empty homes to deter wildlife.</p></div>
+ <div class="lim">
+  <h3>Bears could still get used to it</h3><p>This is the biggest risk. An Iwate University expert says some town bears already ignore human noise.<sup><a href="#s21">21</a></sup> So houses stay silent until a bear is near, scenes don’t repeat, and people sometimes really come. Bears that already know towns still need trained teams.</p>
+  <h3>Bears could just come later at night</h3><p>In Alaska, animals exposed to human sounds fed more at night.<sup><a href="#s17">17</a></sup> The forest-edge sensors work in the dark, and families in other time zones cover the small hours.</p>
+  <h3>A cornered bear is dangerous</h3><p>Houses wake only on the village side, and the way uphill always stays dark and quiet. If a bear is already among the houses, the system stays silent and calls people.</p>
+  <h3>Owners can be hard to find</h3><p>Start with families who still pay tax on, visit or tend graves near the old house. A hamlet doesn’t need every house, only a line of them between forest and people.</p>
+  <h3>It doesn’t bring anyone back to live</h3><p>True. It buys time and gives families a reason to stay in touch. Picking day is the one weekend a year we ask them to come.</p>
+ </div>
+ <h2>How we’d find out</h2>
+ <div class="pilot">
+  <div><h3>Listen for one season</h3><p>Put sensors in six similar hamlets and change nothing. Learn when and where bears come.</p></div>
+  <div><h3>Split them for the next</h3><p>Two get Rusuban, two get the same boxes playing a loop, two get only fruit picking. Compare how often bears cross the hamlet line.</p></div>
+  <div><h3>Stop if it fades</h3><p>If bears flee no more often by week eight than they do from the loop, the central idea is wrong, and we’ll say so.</p></div>
+ </div>
+</div></section>
+
+<section id="end"><canvas id="dawnc" width="1600" height="900" role="img" aria-label="Sunrise over the village. All eight houses are lit and people are picking persimmons."></canvas>
+ <div><h2>Fall down seven times. Stand up eight.</h2></div></section>
+
+<section class="band dark" id="src"><div class="in">
+ <h2>Sources</h2>
+ <p>We opened and checked the sources marked “read”. The others we know only through search extracts of the page, so check them before quoting. Japanese bear figures are provisional, and prefectures count sightings in different ways.</p>
+ <ol id="srcl"></ol>
+</div></section>
+
+<script src="scene.js"></script>
+<script src="page.js"></script>
+</body></html>

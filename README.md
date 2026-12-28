@@ -1,0 +1,9 @@
+# The eighth house
+
+An interactive pitch for **Rusuban**, an invention for Japan's emptying, bear-troubled villages.
+
+- `index.html`: the presentation. Open it in a browser. `scene.js` draws the art and film, `page.js` runs the interactions.
+- `the-eighth-house.mp4`: the 92-second film with sound, for slides or upload.
+- `RUSUBAN.md`: the whole idea as text, with sources.
+
+It's a static site, so any static host works with no build step.
