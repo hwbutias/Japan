@@ -13,7 +13,7 @@ Short answers you can say out loud.
 *Avoid saying "10 times more likely". That figure is an odds ratio.*
 
 **Has Rusuban been tested?**
-"No. It's a concept. The simulation on our page uses numbers we made up, to show which parts matter most. The trial we propose has six villages, and it tells us when to stop if we're wrong."
+"No. It's a concept. The simulation on our page uses numbers we made up, to show which parts matter most. We propose a small pilot in six villages. It can test safety and show how big a full trial must be, but it can't prove the idea."
 
 **Isn't this spying on families?**
 "It never streams sound or video. It sends one agreed event at a time, like 'light on, 21:14'. The sounds are clips families choose to record, and each is deleted after it plays. The only cameras are wildlife cameras at the forest edge. They face the fields, never the homes."

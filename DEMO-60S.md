@@ -12,7 +12,7 @@ Before you start: open the page, scroll to "The same night, twice", and press **
 "Same night, same bear. But in Tokyo, Hana gets home and turns on her light. Her empty family house wakes up too. A lamp, footsteps, her voice. Then the next house, and the next. The bear runs."
 
 **0:38, looking at the judges**
-"Japan already has robot wolves, but a wolf has a playlist. Rusuban follows real lives. This is a concept, not a tested product, and bears may get used to it. So we've designed a trial that tells us if we're wrong."
+"Japan already has robot wolves, but a wolf has a playlist. Rusuban follows real lives. This is a concept, not a tested product, and bears may get used to it. So we've planned a small pilot to test it safely first."
 
 **0:50, slowly**
 "Japan has nine million empty homes. What if they still had a job to do? Rusuban. Even an empty house can protect a life."
