@@ -72,10 +72,13 @@ const ST=[['A family lives its evening','Hana gets home in Tokyo and turns on th
 ['And sometimes it’s true','A voice that never means anything stops working. So on some nights a warden and dog really are there. In October, families are called home to pick the fruit. The threat stays honest, and the reward is gone.']];
 const G=[...document.querySelectorAll('#how .g')];let cur=0,auto=!calm;
 $('#steps').innerHTML=ST.map((s,i)=>`<button id="st${i}">${s[0]}</button>`).join('');
-const show=i=>{cur=i;G.forEach(g=>g.classList.toggle('on',+g.dataset.s<=i));ST.forEach((_,k)=>$('#st'+k).setAttribute('aria-pressed',k==i));$('#steptext').textContent=ST[i][1];const w=$('#how .scroll');w.scrollTo({left:[60,300,1010,640,390][i]/1200*w.scrollWidth-w.clientWidth/2,behavior:calm?'auto':'smooth'})};
+const show=i=>{cur=i;G.forEach(g=>{g.classList.toggle('on',+g.dataset.s<=i);g.classList.toggle('now',+g.dataset.s==i)});ST.forEach((_,k)=>$('#st'+k).setAttribute('aria-pressed',k==i));$('#steptext').textContent=ST[i][1];const w=$('#how .scroll');w.scrollTo({left:[60,300,1010,640,390][i]/1200*w.scrollWidth-w.clientWidth/2,behavior:calm?'auto':'smooth'})};
 ST.forEach((_,i)=>$('#st'+i).onclick=()=>show(i));show(4);
 if(calm)$('#how svg').pauseAnimations?.();
 const hio=new IntersectionObserver(e=>{if(e[0].isIntersecting&&auto){auto=false;show(0)}},{threshold:.6});hio.observe($('#how svg'));
+
+// on phones, extra detail opens on tap ---------------------------------
+document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{const box=$('#'+b.getAttribute('aria-controls')),f=box.matches('.fold')?[box]:[...box.querySelectorAll('.fold')];f.forEach(e=>e.classList.add('open'));b.setAttribute('aria-expanded',true);const h=f[0].querySelector('h3');h.tabIndex=-1;h.focus({preventScroll:true})});
 
 // toy model ------------------------------------------------------------
 // Each bear has fear f of the cue. Empty threats shrink f, real encounters restore it, fruit raises its appetite to return.

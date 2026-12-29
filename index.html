@@ -32,6 +32,8 @@ canvas{display:block;width:100%;height:auto}
 #fams button.on{background:var(--lamp);color:#1b2c33}#fams button.on small{color:#1b2c33}
 .name b{font:800 24px/1.2 "Shippori Mincho B1",serif;margin-right:10px;color:var(--lamp)}
 #close{background:var(--kaki);color:#fff}#close .in{gap:18px;justify-items:center;text-align:center}#close p{font:600 clamp(21px,2.5vw,32px)/1.4 "Shippori Mincho B1",serif;max-width:30ch}#close h2{max-width:24ch;margin-top:22px}#close h2 span{display:block;font-size:.55em;margin-bottom:10px}
+.jump{color:var(--lamp);font-weight:700;justify-self:start;padding:10px 0}
+.more{display:none;justify-self:start}
 /* film */
 #film{background:#000;aspect-ratio:16/9}
 .bar{display:flex;gap:12px;align-items:center;background:#06191f;padding:10px 12px}.bar input{flex:1;accent-color:var(--lamp);height:44px}
@@ -82,7 +84,8 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
  .two,.sim{grid-template-columns:minmax(0,1fr)}.tried,.pilot{grid-template-columns:repeat(2,minmax(0,1fr))}
  .chain{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
  #steps{grid-template-columns:repeat(2,minmax(0,1fr))}#src ol{columns:1}}
-@media(max-width:560px){.night{grid-template-columns:minmax(0,1fr)}.tried,.pilot,.chain,.lim,.pair{grid-template-columns:minmax(0,1fr)}.lim h3{padding-bottom:0}.lim p{border:0;padding-top:0}
+@media(max-width:560px){.more{display:block}.more[aria-expanded=true],.fold:not(.open){display:none}#how .g:not(.now) .lab{display:none}
+ .night{grid-template-columns:minmax(0,1fr)}.tried,.pilot,.chain,.lim,.pair{grid-template-columns:minmax(0,1fr)}.lim h3{padding-bottom:0}.lim p{border:0;padding-top:0}
  #how svg{width:780px}#end div{max-width:88vw;top:4%}#end h2{font-size:25px}#fams button{padding:6px 4px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#how .g{transition:none}}
 </style></head><body>
@@ -91,12 +94,13 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
  <header>
   <p class="name"><b>Rusuban 留守番</b> A house that minds itself</p>
   <h1><span>Seven houses went dark.</span> <span>A bear came down.</span></h1>
-  <p>Kiyo, 84, is the last light in a mountain village. She can’t bring her neighbours back. But their houses can still answer the dark.</p>
+  <p>Kiyo, 84, is the last light in a mountain village. <b>Rusuban is our idea for her: a small box in each empty house that brings it to life with light, footsteps and voices when a bear comes near.</b></p>
  </header>
  <canvas id="hero" width="1600" height="900" role="img" aria-label="Night in a mountain village of eight thatched houses. Only one is lit. A bear walks from the forest towards a persimmon tree."></canvas>
  <div class="play">
   <p id="say" aria-live="polite">The bear wants Kiyo’s persimmons. Wake a house in its way.</p>
   <div id="fams"></div>
+  <a class="jump" href="#twice">See the night with and without it</a>
  </div>
 </section>
 
@@ -123,14 +127,15 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 
 <section class="band kaki"><div class="in">
  <div class="two"><h2>Japan has tried almost everything except neighbours</h2><p>Each of these does something useful. None replaces what actually kept the bears away, which was a village full of people.</p></div>
- <div class="tried">
+ <div class="tried" id="tried">
   <div><h3>Culling</h3><p>A record 14,601 bears were caught and killed in fiscal 2025, nearly triple the year before.<sup><a href="#s7">7</a></sup> It removes bears. It leaves the empty village and its fruit for the next one.</p></div>
-  <div><h3>Hunters</h3><p>Japan has only about 200,000 licensed hunters, and most are 60 or older.<sup><a href="#s4">4</a></sup> In the north, many aren’t used to hunting bears.<sup><a href="#s8">8</a></sup></p></div>
-  <div><h3>Soldiers</h3><p>Troops went to Akita in November 2025 to set traps and carry hunters. They were not allowed to shoot. They brought hands to help, but no people to live there.<sup><a href="#s8">8</a></sup></p></div>
   <div><h3>Robot wolves</h3><p>The “Monster Wolf” costs from about $4,000 and plays more than 50 recorded sounds, human voices among them.<sup><a href="#s5">5</a></sup> It’s still one machine with a fixed playlist. We found no controlled study of how long bears stay scared of it.</p></div>
   <div><h3>Sound walls</h3><p>In a Yamanashi trial, high-frequency sound kept out 80% of deer. After four weeks the deer got used to it and numbers climbed quickly.<sup><a href="#s9">9</a></sup></p></div>
-  <div><h3>Hard lessons</h3><p>In Whistler, Canada, bears hit with projectiles grew warier for a while but kept using the same places.<sup><a href="#s10">10</a></sup> Pain alone didn’t move them out.</p></div>
+  <div class="fold"><h3>Hunters</h3><p>Japan has only about 200,000 licensed hunters, and most are 60 or older.<sup><a href="#s4">4</a></sup> In the north, many aren’t used to hunting bears.<sup><a href="#s8">8</a></sup></p></div>
+  <div class="fold"><h3>Soldiers</h3><p>Troops went to Akita in November 2025 to set traps and carry hunters. They were not allowed to shoot. They brought hands to help, but no people to live there.<sup><a href="#s8">8</a></sup></p></div>
+  <div class="fold"><h3>Hard lessons</h3><p>In Whistler, Canada, bears hit with projectiles grew warier for a while but kept using the same places.<sup><a href="#s10">10</a></sup> Pain alone didn’t move them out.</p></div>
  </div>
+ <button class="more" aria-expanded="false" aria-controls="tried">Show three more attempts</button>
 </div></section>
 
 <section class="band dark"><div class="in">
@@ -158,11 +163,11 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
   <rect width="1200" height="520" fill="url(#sk)"/>
   <path d="M430 330Q560 210 700 300T960 200T1200 250V520H430Z" fill="#1d5160"/>
   <path d="M0 440Q300 420 600 436T1200 400V520H0Z" fill="#0d2f3a"/>
-  <g class="g" data-s="0"><path d="M40 440V90H270V440Z" fill="#46707c"/><path d="M270 90l34 22V440H270Z" fill="#234954"/><g id="flat"></g><rect x="108" y="222" width="94" height="72" fill="#ffd27a"/><circle cx="146" cy="250" r="11" fill="#1b2c33"/><path d="M128 294q0-30 18-32q12 0 16 10l22-22 5 5-22 28v11Z" fill="#1b2c33"/><text x="40" y="478" class="t">Hana’s flat, Tokyo</text></g>
-  <g class="g" data-s="1"><path id="wire" d="M205 250C330 90 470 90 585 330" fill="none" stroke="#ffd27a" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/><circle r="9" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite" path="M205 250C330 90 470 90 585 330"/></circle><rect x="318" y="78" width="196" height="64" rx="4" fill="#fff"/><text x="332" y="105" style="fill:#10303c" class="t">“light on, 21:14”</text> <text x="332" y="129" style="fill:#10303c" class="s">an event, not a video</text></g>
-  <g class="g" data-s="2"><path d="M930 440V292M930 292l-14 0h28" stroke="#dfe9e6" stroke-width="7" fill="none"/><rect x="908" y="272" width="44" height="26" rx="4" fill="#dfe9e6"/><circle cx="940" cy="285" r="7" fill="#c9411a"/><path d="M950 285L1165 330V420Z" fill="#c9411a" opacity=".35"/><g fill="#081a21"><path d="M1010 420C1000 372 1040 352 1072 362C1092 350 1112 352 1120 364C1136 350 1158 356 1160 374L1174 388Q1174 396 1158 396L1140 420Z" transform="translate(2176 0) scale(-1 1)"/><path d="M1034 410h22v28h-22zM1062 410h20v28h-20zM1112 410h22v28h-22zM1140 410h20v28h-20z"/></g><text x="880" y="478" class="t">Eyes at the forest edge</text></g>
-  <g class="g" data-s="3"><path d="M520 440V340H760V440Z" fill="#2b2119"/><path d="M536 354h208v86H536z" fill="#ffd27a"/><path d="M588 354v86M640 354v86M692 354v86M536 396h208" stroke="#6b4a24" stroke-width="3"/><path d="M480 350Q545 310 575 220H705Q735 310 800 350Q640 366 480 350Z" fill="#7b8f86"/><path d="M640 220H705Q735 310 800 350Q720 358 660 358Z" fill="#a9b9a8"/><rect x="566" y="208" width="148" height="16" rx="6" fill="#4b5a52"/><rect x="604" y="404" width="40" height="34" rx="4" fill="#fff"/><circle cx="624" cy="421" r="9" fill="#c9411a"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M812 380q14 18 0 38M832 368q24 30 0 62M852 356q34 42 0 86"/></g><text x="500" y="478" class="t">Lamp, voice, shutters, woodsmoke</text></g>
-  <g class="g" data-s="4"><path d="M400 440V340Q396 300 370 280M400 340Q408 310 440 292M400 360Q420 340 452 340" stroke="#4a3020" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="#ee6a35"><circle cx="368" cy="290" r="9"/><circle cx="446" cy="304" r="9"/><circle cx="456" cy="352" r="9"/><circle cx="416" cy="322" r="9"/></g><path d="M330 440L388 300M352 440L406 306M340 416h22M351 390h20M362 362h20M373 336h18" stroke="#f3dcb4" stroke-width="5"/><circle cx="350" cy="336" r="12" fill="#f6d6b8"/><path d="M336 392q0-42 16-42t18 42Z" fill="#fff"/><text x="318" y="506" class="t">Real people, sometimes</text></g>
+  <g class="g" data-s="0"><path d="M40 440V90H270V440Z" fill="#46707c"/><path d="M270 90l34 22V440H270Z" fill="#234954"/><g id="flat"></g><rect x="108" y="222" width="94" height="72" fill="#ffd27a"/><circle cx="146" cy="250" r="11" fill="#1b2c33"/><path d="M128 294q0-30 18-32q12 0 16 10l22-22 5 5-22 28v11Z" fill="#1b2c33"/><text x="40" y="478" class="t lab">Hana’s flat, Tokyo</text></g>
+  <g class="g" data-s="1"><path id="wire" d="M205 250C330 90 470 90 585 330" fill="none" stroke="#ffd27a" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round"/><circle r="9" fill="#fff"><animateMotion dur="2.4s" repeatCount="indefinite" path="M205 250C330 90 470 90 585 330"/></circle><g class="lab"><rect x="318" y="78" width="196" height="64" rx="4" fill="#fff"/><text x="332" y="105" style="fill:#10303c" class="t">“light on, 21:14”</text> <text x="332" y="129" style="fill:#10303c" class="s">an event, not a video</text></g></g>
+  <g class="g" data-s="2"><path d="M930 440V292M930 292l-14 0h28" stroke="#dfe9e6" stroke-width="7" fill="none"/><rect x="908" y="272" width="44" height="26" rx="4" fill="#dfe9e6"/><circle cx="940" cy="285" r="7" fill="#c9411a"/><path d="M950 285L1165 330V420Z" fill="#c9411a" opacity=".35"/><g fill="#081a21"><path d="M1010 420C1000 372 1040 352 1072 362C1092 350 1112 352 1120 364C1136 350 1158 356 1160 374L1174 388Q1174 396 1158 396L1140 420Z" transform="translate(2176 0) scale(-1 1)"/><path d="M1034 410h22v28h-22zM1062 410h20v28h-20zM1112 410h22v28h-22zM1140 410h20v28h-20z"/></g><text x="880" y="478" class="t lab">Eyes at the forest edge</text></g>
+  <g class="g" data-s="3"><path d="M520 440V340H760V440Z" fill="#2b2119"/><path d="M536 354h208v86H536z" fill="#ffd27a"/><path d="M588 354v86M640 354v86M692 354v86M536 396h208" stroke="#6b4a24" stroke-width="3"/><path d="M480 350Q545 310 575 220H705Q735 310 800 350Q640 366 480 350Z" fill="#7b8f86"/><path d="M640 220H705Q735 310 800 350Q720 358 660 358Z" fill="#a9b9a8"/><rect x="566" y="208" width="148" height="16" rx="6" fill="#4b5a52"/><rect x="604" y="404" width="40" height="34" rx="4" fill="#fff"/><circle cx="624" cy="421" r="9" fill="#c9411a"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M812 380q14 18 0 38M832 368q24 30 0 62M852 356q34 42 0 86"/></g><text x="500" y="478" class="t lab">Lamp, voice, shutters, woodsmoke</text></g>
+  <g class="g" data-s="4"><path d="M400 440V340Q396 300 370 280M400 340Q408 310 440 292M400 360Q420 340 452 340" stroke="#4a3020" stroke-width="10" fill="none" stroke-linecap="round"/><g fill="#ee6a35"><circle cx="368" cy="290" r="9"/><circle cx="446" cy="304" r="9"/><circle cx="456" cy="352" r="9"/><circle cx="416" cy="322" r="9"/></g><path d="M330 440L388 300M352 440L406 306M340 416h22M351 390h20M362 362h20M373 336h18" stroke="#f3dcb4" stroke-width="5"/><circle cx="350" cy="336" r="12" fill="#f6d6b8"/><path d="M336 392q0-42 16-42t18 42Z" fill="#fff"/><text x="318" y="506" class="t lab">Real people, sometimes</text></g>
   <style>.t{font:700 19px "Zen Kaku Gothic New",sans-serif;fill:#fff}.s{font:16px "Zen Kaku Gothic New",sans-serif}</style>
  </svg></div>
  <div id="steps"></div>
@@ -207,7 +212,8 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
   </div>
   <p><b>Getting used to it is still our biggest risk, and only a field trial can settle it.</b></p>
  </div>
- <div class="lim">
+ <button class="more" aria-expanded="false" aria-controls="lim">Show four more risks and our answers</button>
+ <div class="lim fold" id="lim">
   <h3>Bears could just come later at night</h3><p>In Alaska, 41% of animal detections were at night where human sounds played, against 22% where they didn’t.<sup><a href="#s11">11</a></sup> The forest-edge sensors work in the dark, and families in other time zones cover the small hours.</p>
   <h3>A cornered bear is dangerous</h3><p>Houses wake only on the village side, and the way uphill always stays dark and quiet. If a bear is already among the houses, the system stays silent and calls people.</p>
   <h3>Owners can be hard to find</h3><p>Start with families who still pay tax on, visit or tend graves near the old house. A hamlet doesn’t need every house, only a line of them between forest and people.</p>
