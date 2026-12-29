@@ -82,22 +82,26 @@ document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{const box=$('#'+b.g
 
 // toy model ------------------------------------------------------------
 // Each bear has fear f of the cue. Empty threats shrink f, real encounters restore it, fruit raises its appetite to return.
-function model({cue,vary,real,pick}){let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,D=60,B=12,RUN=300,out=Array(D).fill(0);
- for(let r=0;r<RUN;r++){const bears=Array.from({length:B},()=>({f:cue?.82:.08,m:1}));
+function model({cue,vary,real,pick,start=.82,keep=vary?.965:.86}){let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647,D=60,B=12,RUN=300,out=Array(D).fill(0);
+ for(let r=0;r<RUN;r++){const bears=Array.from({length:B},()=>({f:cue?start:.08,m:1}));
   for(let d=0;d<D;d++)for(const b of bears){if(R()>.3*b.m*(pick?.6:1))continue;
    if(R()<b.f){b.m=Math.max(.35,b.m*.9)}else{out[d]++;b.m=Math.min(2.2,b.m*(pick?1.02:1.18))}
-   if(cue){b.f*=vary?.965:.86;if(real&&R()<1/8)b.f=Math.min(.95,b.f+.4)}}}
+   if(cue){b.f*=keep;if(real&&R()<1/8)b.f=Math.min(.95,b.f+.4)}}}
  return out.map(v=>v/RUN)}
 const smooth=a=>a.map((_,i)=>{const w=a.slice(Math.max(0,i-3),i+4);return w.reduce((x,y)=>x+y)/w.length}),sum=a=>a.reduce((x,y)=>x+y);
-const none=model({cue:0}),wolf=model({cue:1});
-function chart(){const o={cue:1,vary:$('#vary').checked,real:$('#real').checked,pick:$('#pick').checked},me=model(o),svg=$('#chart'),W=svg.clientWidth||600,HH=380,R=118,X=d=>34+d/59*(W-34-R),Y=v=>340-v/8*310;
+// All three villages share the same fruit picking, so the comparison is fair.
+const BASE=[0,1].map(pick=>({none:model({cue:0,pick}),wolf:model({cue:1,pick})}));
+{const n=a=>Math.round(sum(a)),row=(t,o,l={})=>`<tr><td>${t}</td><td>${n(model({cue:1,pick:1,...l}))}</td><td>${n(model({cue:1,vary:1,real:1,pick:1,...o}))}</td></tr>`;
+$('#dk').textContent=n(BASE[1].none);
+$('#sens tbody').innerHTML=row('our guesses are right',{})+row('the first scare works 63% of the time, not 82%',{start:.63},{start:.63})+row('it works only 40% of the time',{start:.4},{start:.4})+row('bears get used to real evenings as fast as to a recording',{keep:.86})+row('both: a 63% first scare, and bears learn that fast',{start:.63,keep:.86},{start:.63})+row('both, and no warden ever comes',{start:.63,keep:.86,real:0},{start:.63})}
+function chart(){const o={cue:1,vary:$('#vary').checked,real:$('#real').checked,pick:$('#pick').checked},me=model(o),{none,wolf}=BASE[+o.pick],svg=$('#chart'),W=svg.clientWidth||600,HH=380,R=118,X=d=>34+d/59*(W-34-R),Y=v=>340-v/8*310;
  const rows=[['Dark village',none,'#5b7680',4],['Same sound',wolf,'#10303c',4],['Rusuban',me,'#c9411a',8]];
  const line=a=>smooth(a).map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');
  let ys=rows.map(r=>Y(smooth(r[1])[59])+5),ord=[0,1,2].sort((a,b)=>ys[a]-ys[b]);for(let k=1;k<3;k++)ys[ord[k]]=Math.max(ys[ord[k]],ys[ord[k-1]]+20);
  svg.setAttribute('viewBox',`0 0 ${W} ${HH}`);
  svg.innerHTML=[0,2,4,6].map(v=>`<path d="M34 ${Y(v)}H${W-R}" stroke="#10303c" opacity=".2"/><text class="ax" x="4" y="${Y(v)+5}">${v}</text>`).join('')+[1,20,40,60].map(d=>`<text class="ax" x="${X(d-1)}" y="368" text-anchor="middle">${d==1?'Night 1':d}</text>`).join('')+rows.map((r,i)=>`<path d="${line(r[1])}" fill="none" stroke="${r[2]}" stroke-width="${r[3]}" stroke-linejoin="round"/><text x="${W-R+8}" y="${ys[i]}" style="fill:${i==2?'#a02f0e':r[2]}">${r[0]}</text>`).join('')+`<text class="ax" x="34" y="14">Illustrative model: bears reaching the houses each night</text>`;
  const n=a=>Math.round(sum(a)),off=['vary','real','pick'].filter(k=>!o[k]).length;
- $('#res').innerHTML=`In our imaginary village, bears reach the houses <b>${n(me)} times</b> in 60 nights with ${off==3?'nothing but a loudspeaker':off?'this version of Rusuban':'all of Rusuban'}, ${n(wolf)} with one repeated sound and ${n(none)} in the dark. ${off?'Take a part away and the idea weakens.':'Now switch parts off.'}`}
+ $('#res').innerHTML=`In our imaginary village, bears reach the houses <b>${n(me)} times</b> in 60 nights with ${off==3?'nothing but a loudspeaker':off?'this version of Rusuban':'all of Rusuban'}, ${n(wolf)} with one repeated sound and ${n(none)} in the dark. The fruit ${o.pick?'is picked':'stays on the tree'} in all three. ${off?'Take a part away and the idea weakens.':'Now switch parts off.'}`}
 for(const k of['vary','real','pick'])$('#'+k).onchange=chart;const ro=new ResizeObserver(chart);ro.observe($('#chart').parentElement);chart();
 
 

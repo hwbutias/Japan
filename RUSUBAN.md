@@ -37,7 +37,7 @@ So the signal must be human and must never loop. The best source of that is huma
 4. **The right house wakes.** A small AI picks a house between the bear and the people. The lamp glows, a voice comes from the kitchen, footsteps cross the floor, a shutter rattles, woodsmoke drifts. As the bear moves, the next house picks it up. The way uphill stays dark and open.
 5. **Sometimes it's true.** Some nights a warden and dog really are there. In October, families come home to pick the fruit. The threat stays honest and the reward is gone.
 
-**For Kiyo, 84, the last resident:** a glass wind chime rings when a neighbour's house wakes. Somebody is home, and a bear is about, so stay in.
+**For Kiyo, 84, the last resident:** a glass wind chime, hung indoors out of the wind, rings three times and a lamp comes on when a neighbour's house wakes. Somebody is home, and a bear is about, so stay in.
 **For Hana:** a lamp glows when Kiyo's kettle boils. If it stays dark, someone calls.
 
 ## The privacy rule
@@ -59,9 +59,11 @@ Voices alone aren't new, because the Monster Wolf has them. What's new is that t
 
 ## How we'd test it
 
-Six similar hamlets. One season of listening only. The next season, two get Rusuban, two get the same boxes playing a loop, two get only fruit picking. If bears flee Rusuban no more than the loop by week eight, the central idea is wrong.
+Six similar hamlets, with the fruit picked in all of them. One season of listening only. The next season, two get Rusuban, two get the same boxes and warden nights but one looping recording, and two get no boxes. The main result is bear crossings per 100 monitored nights. Whether bears flee, and whether that fades, comes second. If bears cross into Rusuban hamlets as often as into the loop hamlets, the trial doesn't support the central idea.
 
-The simulation on the page uses rules and numbers we made up. It is not evidence that Rusuban works.
+Six hamlets is a pilot. It can test safety and show how big a full trial must be, but it can't prove the idea. Wildlife specialists would run it, the boxes go silent if anyone is hurt or a bear moves towards people, and sensors in nearby hamlets check that bears aren't just being moved on.
+
+The simulation on the page uses rules and numbers we made up. It is not evidence that Rusuban works. With the fruit picked in every village, bears reach the houses 20 times with Rusuban, 54 with one repeated sound and 126 in the dark. If bears get used to real evenings as fast as to a recording, and no warden comes, Rusuban does no better than the loop.
 
 ## Closing lines
 

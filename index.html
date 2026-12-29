@@ -34,6 +34,8 @@ canvas{display:block;width:100%;height:auto}
 #close{background:var(--kaki);color:#fff}#close .in{gap:18px;justify-items:center;text-align:center}#close p{font:600 clamp(21px,2.5vw,32px)/1.4 "Shippori Mincho B1",serif;max-width:30ch}#close h2{max-width:24ch;margin-top:22px}#close h2 span{display:block;font-size:.55em;margin-bottom:10px}
 .jump{color:var(--lamp);font-weight:700;justify-self:start;padding:10px 0}
 .more{display:none;justify-self:start}
+details{border-top:2px solid;border-bottom:2px solid}details+details{margin-top:calc(-2px - clamp(24px,3vw,44px))}summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0;min-height:44px}summary:focus-visible{outline:3px solid #10303c;outline-offset:3px}
+.dt{display:grid;gap:16px;padding:4px 0 26px}.dt ul{margin:0;padding-left:20px;display:grid;gap:10px;max-width:72ch}.dt table{border-collapse:collapse;max-width:760px;width:100%}.dt th,.dt td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid #10303c55;vertical-align:top}.dt td+td{font-weight:700;font-variant-numeric:tabular-nums}
 /* film */
 #film{background:#000;aspect-ratio:16/9}
 .bar{display:flex;gap:12px;align-items:center;background:#06191f;padding:10px 12px}.bar input{flex:1;accent-color:var(--lamp);height:44px}
@@ -126,7 +128,7 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 </div></section>
 
 <section class="band kaki"><div class="in">
- <div class="two"><h2>Japan has tried almost everything except neighbours</h2><p>Each of these does something useful. None replaces what actually kept the bears away, which was a village full of people.</p></div>
+ <div class="two"><h2>Japan has tried almost everything except neighbours</h2><p>Each of these does something useful. None replaces what a full village once did: tend the woods, pick the fruit and keep people about.</p></div>
  <div class="tried" id="tried">
   <div><h3>Culling</h3><p>A record 14,601 bears were caught and killed in fiscal 2025, nearly triple the year before.<sup><a href="#s7">7</a></sup> It removes bears. It leaves the empty village and its fruit for the next one.</p></div>
   <div><h3>Robot wolves</h3><p>The “Monster Wolf” costs from about $4,000 and plays more than 50 recorded sounds, human voices among them.<sup><a href="#s5">5</a></sup> It’s still one machine with a fixed playlist. We found no controlled study of how long bears stay scared of it.</p></div>
@@ -139,7 +141,7 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
 </div></section>
 
 <section class="band dark"><div class="in">
- <h2>The clue: bears fear us more than our machines</h2>
+ <h2>The clue: animals flee our voices more than our machines</h2>
  <div class="two">
   <div class="ratio">
    <p>Average chance that a bear, eagle or raven fled the salmon stream when it heard each sound, near Juneau, Alaska<sup><a href="#s11">11</a></sup></p>
@@ -151,7 +153,8 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
    <p>In Japan, an award-winning 2025 study at Iwate University played sounds from speakers on camera traps. Bears, boar and deer all fled the human voice more often than the bear bell.<sup><a href="#s12">12</a></sup></p>
    <p>In California’s Santa Cruz Mountains, recorded human voices made pumas flee more often and cut their feeding time by more than half.<sup><a href="#s13">13</a></sup></p>
    <p>The catch is that fear fades. In Alaska, animals fled less often as the weeks went by.<sup><a href="#s11">11</a></sup> A study of kangaroos suggests that random timing and small changes to a sound can delay that.<sup><a href="#s14">14</a></sup></p>
-   <p><b>So we need a human sound that never loops. The best source of it is human life.</b></p>
+   <p>None of these studies tested empty houses. The Alaska figures average bears with birds at one salmon stream, and pumas and kangaroos aren’t bears. We take them as a reason to run a trial, not as proof.</p>
+   <p><b>So our idea is a human sound that never loops. The best source of it is human life.</b></p>
   </div>
  </div>
 </div></section>
@@ -173,7 +176,7 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
  <div id="steps"></div>
  <p id="steptext" aria-live="polite"></p>
  <div class="pilot">
-  <div><h3>Kiyo gets a wind chime</h3><p>A small glass <i>fūrin</i> under her eaves rings when a neighbour’s house wakes. It means two things: somebody is home, and a bear is about, so stay in. No app, no screen, no alarm.</p></div>
+  <div><h3>Kiyo gets a wind chime</h3><p>A small glass <i>fūrin</i> hangs indoors, out of the wind, so only Rusuban can ring it. It rings three times and a lamp comes on. It means two things: somebody is home, and a bear is about, so stay in. No app, no screen.</p></div>
   <div><h3>Hana gets a lamp</h3><p>The line runs both ways. When Kiyo’s kettle boils in the morning, a lamp glows in the city flats. If it stays dark, someone calls her. Japan already trusts kettles for this: Zojirushi has sold a watch-over model since 2001.<sup><a href="#s15">15</a></sup></p></div>
   <div><h3>Nobody gets watched</h3><p>Rusuban never streams sound or video. It sends single, agreed events such as “light on, 21:14”. No cameras in homes, no open microphones, no cloned voices, no imitation of the dead. A family can stop any time, and every box carries a sign.</p></div>
  </div>
@@ -194,10 +197,25 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
   <div class="sw">
    <label><input type="checkbox" id="vary" checked><b>Follow real lives</b><small>Off: every house plays the same recording.</small></label>
    <label><input type="checkbox" id="real" checked><b>Sometimes it’s true</b><small>On one alarm in eight, a warden with a dog really is there.</small></label>
-   <label><input type="checkbox" id="pick" checked><b>Pick the persimmons</b><small>Off: the reward stays on the tree.</small></label>
+   <label><input type="checkbox" id="pick" checked><b>Pick the persimmons</b><small>Off: the fruit stays on the tree in all three villages.</small></label>
   </div>
   <div><p id="res" aria-live="polite"></p><svg id="chart" role="img" aria-label="Bears reaching the houses per night over 60 nights"></svg></div>
  </div>
+ <details><summary>How the model works, and when it fails</summary><div class="dt">
+  <p><b>What research suggests:</b> animals flee human voices more than some other sounds,<sup><a href="#s11">11</a></sup> that fear fades,<sup><a href="#s11">11</a></sup> and changing the sound may slow the fading.<sup><a href="#s14">14</a></sup> Studies gave us those directions. <b>Every number below is our own guess.</b></p>
+  <ul>
+   <li>There are 12 bears and 60 nights. We run it 300 times and take the average.</li>
+   <li>Each night a bear has a 30% chance of coming down, or 18% if the fruit has been picked.</li>
+   <li>In a dark village it turns back 8% of the time. The first time it hears a human sound, 82%.</li>
+   <li>Each time it hears one, its fear drops by 14% if the sound repeats, or 3.5% if it follows real lives.</li>
+   <li>On one alarm in eight a warden is there, which adds 40 points of fear, up to 95%.</li>
+   <li>A bear that reaches the houses is 18% likelier to come back, or 2% if there is no fruit. One that flees is 10% less likely to.</li>
+  </ul>
+  <h3>What if we’re wrong?</h3>
+  <p>Times bears reach the houses in 60 nights, with the fruit picked in every village. In a dark village it is <b id="dk"></b>.</p>
+  <table id="sens"><thead><tr><th scope="col">If…</th><th scope="col">Same sound</th><th scope="col">Rusuban</th></tr></thead><tbody></tbody></table>
+  <p>Two things stand out. Picking the fruit does much of the work by itself. And if bears get used to real evenings as fast as to a recording, and no warden ever comes, Rusuban is no better than a loudspeaker. That is what the trial has to find out.</p>
+ </div></details>
 </div></section>
 
 <section class="band white"><div class="in">
@@ -221,10 +239,27 @@ li:target{background:#fff3;outline:2px solid var(--lamp)}
  </div>
  <h2>How we’d find out</h2>
  <div class="pilot">
-  <div><h3>Listen for one season</h3><p>Put sensors in six similar hamlets and change nothing. Learn when and where bears come.</p></div>
-  <div><h3>Split them for the next</h3><p>Two get Rusuban, two get the same boxes playing a loop, two get only fruit picking. Compare how often bears cross the hamlet line.</p></div>
-  <div><h3>Stop if it fades</h3><p>If bears flee no more often by week eight than they do from the loop, the central idea is wrong, and we’ll say so.</p></div>
+  <div><h3>Listen for one season</h3><p>Put sensors in six similar hamlets and pick the fruit in all of them. Count how often bears cross into each one per 100 monitored nights.</p></div>
+  <div><h3>Split them for the next</h3><p>Two get Rusuban. Two get the same boxes and warden nights, but one looping recording. Two get no boxes. Crossings per 100 nights is the main result. Whether bears flee, and whether that fades, comes second.</p></div>
+  <div><h3>Say so if it fails</h3><p>If bears cross into Rusuban hamlets as often as into the loop hamlets, the trial doesn’t support our central idea, and we’ll say so.</p></div>
  </div>
+ <details><summary>Safety and limits of the trial</summary><div class="dt"><ul>
+  <li><b>Six hamlets is a pilot.</b> With two in each group, one unusual bear or a bad nut year could swing the result. It can show whether the equipment runs safely, and how big a full trial must be. It can’t prove the idea.</li>
+  <li><b>Choosing fairly.</b> Hamlets are matched on past sightings, then put into groups by lot.</li>
+  <li><b>Professionals in charge.</b> Wildlife specialists would approve the plan, run it with the town and be on call every night.</li>
+  <li><b>When to stop.</b> The boxes go silent if anyone is hurt, if a bear moves towards people after a house wakes, or if the specialists say so.</li>
+  <li><b>Watching the neighbours.</b> Sensors also cover nearby hamlets, because scaring a bear from one village could send it to the next.</li>
+ </ul></div></details>
+ <details><summary>Could a real village run it?</summary><div class="dt"><p>This is our proposal. Nobody has agreed to fund or run it yet.</p><ul>
+  <li><b>Cost and funding.</b> We haven’t costed it. For scale, one Monster Wolf, with its battery, solar panels, sensors and speakers, starts at about $4,000.<sup><a href="#s5">5</a></sup> We would ask the town, the prefecture or a research grant to fund the pilot, not the residents.</li>
+  <li><b>Fitting and upkeep.</b> A paid local caretaker fits the boxes, tests them before bear season and checks them monthly. Kiyo isn’t asked to maintain anything.</li>
+  <li><b>Power or network cuts.</b> Each box has a battery and a small solar panel, and keeps a few unused clips for when the link is down. A box that misses its daily check-in is reported to the caretaker.</li>
+  <li><b>If it fails completely.</b> The houses stay quiet, so silence never means it’s safe. Town warnings and normal bear precautions stay in place.</li>
+  <li><b>False alarms.</b> A deer or a dog could set it off, and every wasted sound teaches bears to ignore it. Two sensors must agree before a house wakes, and the trial counts the mistakes.</li>
+  <li><b>Hearing and sight.</b> Kiyo’s signal is both a sound and a lamp. We would test it with older residents and change it if they miss it or mistake it for something else.</li>
+  <li><b>Consent.</b> The house’s owner, the family and the remaining residents all agree first, and any of them can switch it off.</li>
+  <li><b>Fire.</b> Nothing burns in an empty house. The woodsmoke is only a scent.</li>
+ </ul></div></details>
 </div></section>
 
 <section id="end"><canvas id="dawnc" width="1600" height="900" role="img" aria-label="Sunrise over the village. All eight houses are lit and people are picking persimmons."></canvas>

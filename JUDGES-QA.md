@@ -26,3 +26,12 @@ Short answers you can say out loud.
 
 **What would it cost?**
 "We haven't costed it, and we'd rather say so than guess. For scale, one Monster Wolf starts at about $4,000. Our boxes would need a lamp, a speaker, a battery and a small solar panel. The pilot would give us a real figure."
+
+**Your model makes Rusuban look very good. Why should we believe it?**
+"Please don't take it as proof. We made up the numbers, and picking the fruit does much of the work by itself. Open 'How the model works' and you'll see the case where Rusuban is no better than a loudspeaker. That's what our trial would test."
+
+**How would Kiyo know the chime isn't just the wind?**
+"It hangs indoors, out of the wind. It rings three times and a lamp comes on. We'd test that with older residents first."
+
+**Who pays, and who fixes it?**
+"Nobody has agreed to fund it yet. We'd ask the town, the prefecture or a research grant, and a paid local caretaker would look after the boxes. If the system fails, normal bear warnings still apply."
